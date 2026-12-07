@@ -77,13 +77,27 @@ test('roles with a company website link to it in a new tab', async ({ page }) =>
   await expect(page.locator('#experience ol a')).toHaveCount(4);
 });
 
-test('the contact button opens LinkedIn and the page shows no email address', async ({ page }) => {
+test('contact offers LinkedIn and an email address', async ({ page }) => {
   await enter(page);
   await expect(page.getByRole('link', { name: /Connect on LinkedIn/ })).toHaveAttribute(
     'href',
     /^https:\/\/www\.linkedin\.com\/in\//,
   );
-  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+  await expect(page.locator('#contact')).toContainText('myrone@murena.io');
+  await expect(page.locator('footer').getByRole('link', { name: 'Email' })).toHaveAttribute(
+    'href',
+    'mailto:myrone@murena.io',
+  );
+});
+
+test('certificates with an online record link to it for verification', async ({ page }) => {
+  await enter(page);
+  const rows = page.locator('#certificates li');
+  await expect(rows).toHaveCount(2);
+  await expect(rows.nth(0).getByRole('link')).toHaveCount(0);
+  const verify = rows.nth(1).getByRole('link', { name: /Verify/ });
+  await expect(verify).toHaveAttribute('href', /^https:\/\/www\.coursera\.org\//);
+  await expect(verify).toHaveAttribute('target', '_blank');
 });
 
 test('section links mark the section being read', async ({ page, isMobile }) => {
@@ -219,7 +233,9 @@ test('clicking the name does not shift the opening screen', async ({ page }) => 
 
 test('opening a discipline spreads the name across the page, and closing restores it', async ({
   page,
+  isMobile,
 }) => {
+  test.skip(isMobile, 'Phones keep the stacked name.');
   await enter(page);
   const name = page.getByRole('heading', { level: 1 });
   const oneLine = async () => {
@@ -251,4 +267,142 @@ test('section links land with the section label just under the header', async ({
   const label = page.locator('#about > *').first();
   await expect.poll(async () => Math.round((await label.boundingBox())?.y ?? -1)).toBeLessThan(160);
   expect((await label.boundingBox())?.y).toBeGreaterThan(60);
+});
+
+test('at the bottom of the page the footer columns sit below the header', async ({ page }) => {
+  for (const size of [
+    { width: 1440, height: 900 },
+    { width: 1280, height: 600 },
+    { width: 1600, height: 700 },
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(size);
+    if (size.width === 1440) await enter(page);
+    await page.evaluate(() =>
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }),
+    );
+    const header = await page.locator('header').boundingBox();
+    const column = await page.locator('footer p').first().boundingBox();
+    expect(column?.y, `${size.width}×${size.height}`).toBeGreaterThanOrEqual(
+      (header?.y ?? 0) + (header?.height ?? 0),
+    );
+  }
+});
+
+test('nothing sticks out past the right edge on small phones', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await enter(page);
+  const overflow = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('header *, main *, footer *')]
+        .filter((element) => !element.closest('[aria-hidden="true"]'))
+        .filter((element) =>
+          [...element.childNodes].some((node) => node.nodeType === 3 && node.textContent?.trim()),
+        )
+        .filter((element) => element.getBoundingClientRect().right > window.innerWidth + 0.5)
+        // The skills ribbon scrolls past the edge on purpose, inside a clipping band.
+        .filter((element) => {
+          for (
+            let parent = element.parentElement;
+            parent && parent.id !== 'top';
+            parent = parent.parentElement
+          ) {
+            if (/hidden|clip/.test(getComputedStyle(parent).overflowX)) {
+              return parent.getBoundingClientRect().right > window.innerWidth + 0.5;
+            }
+          }
+          return true;
+        })
+        .map((element) => element.textContent?.trim()),
+    );
+  await expect.poll(overflow).toEqual([]);
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect.poll(overflow).toEqual([]);
+});
+
+test('links back to the top close an open discipline', async ({ page }) => {
+  await enter(page);
+  const toggle = page.getByRole('button', { name: 'Front End Engineer', exact: true });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await page
+    .getByRole('link', { name: /Mairon/ })
+    .first()
+    .click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await page.getByRole('link', { name: 'Back to top' }).click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('the About link brings the key facts into view on wide screens', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'Phones land on the section label.');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await enter(page);
+  await page
+    .getByRole('navigation', { name: 'Sections' })
+    .getByRole('link', { name: /About/ })
+    .click();
+  await expect(page.getByText('Based in', { exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#about [class*="lead"]')).toBeInViewport({ ratio: 1 });
+});
+
+test("on phones the cube moves into an open discipline's row", async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Wider screens move the cube into the row.');
+  await enter(page);
+  await page.getByRole('button', { name: 'Front End Engineer', exact: true }).click();
+  await expect(page.locator('[data-cube-at]')).toHaveAttribute('data-cube-at', 'role-0');
+  await expect(page.getByRole('img', { name: /Scattered cube/ })).toBeInViewport();
+});
+
+test('the Experience heading is not cut off on small phones', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await enter(page);
+  const heading = page.getByRole('heading', { name: 'Experience' });
+  await heading.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => heading.evaluate((element) => element.scrollWidth <= element.clientWidth + 1))
+    .toBe(true);
+});
+
+test('every discipline toggle has the same size of plus/minus icon', async ({ page }) => {
+  await enter(page);
+  const sizes = await page
+    .locator('#top li button > :last-child')
+    .evaluateAll((icons) => icons.map((icon) => Math.round(icon.getBoundingClientRect().width)));
+  expect(new Set(sizes).size).toBe(1);
+});
+
+test('on phones the portrait follows the opening line of About', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Wider screens show the portrait beside the text.');
+  await enter(page);
+  const lead = await page.getByText(/^I'm a software engineer/).boundingBox();
+  const photo = await page.locator('#about figure').boundingBox();
+  const body = await page.locator('#about [class*="body"] p').first().boundingBox();
+  expect(photo!.y).toBeGreaterThan(lead!.y);
+  expect(body!.y).toBeGreaterThan(photo!.y);
+});
+
+test('contact addresses copy to the clipboard and the mail icon starts an email', async ({
+  page,
+  context,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'Clipboard permissions are Chromium-only here.');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await enter(page);
+  const contact = page.locator('#contact');
+  await contact.getByRole('button', { name: /myrone@murena\.io/ }).click();
+  await expect(contact.getByRole('status').filter({ hasText: 'Copied' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('myrone@murena.io');
+  await expect(contact.getByRole('link', { name: 'Send mail' })).toHaveAttribute(
+    'href',
+    'mailto:myrone@murena.io',
+  );
 });

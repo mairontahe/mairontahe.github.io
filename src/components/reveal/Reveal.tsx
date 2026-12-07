@@ -17,6 +17,8 @@ type RevealProps = {
    * for content that is always on screen when the page opens.
    */
   trigger?: 'view' | 'ready';
+  /** Marks the row a section link should bring into view (see `SectionNav`). */
+  landingEnd?: boolean;
 };
 
 /** Animates its content into place the first time it scrolls into view. */
@@ -28,6 +30,7 @@ export function Reveal({
   variant = 'rise',
   ready = true,
   trigger = 'view',
+  landingEnd,
 }: RevealProps) {
   const { ref, inView } = useInView<HTMLElement>(0.15);
   const style = { '--reveal-delay': `${delay}s` } as CSSProperties;
@@ -37,6 +40,7 @@ export function Reveal({
       className={[styles[variant], className].filter(Boolean).join(' ')}
       data-visible={(trigger === 'ready' || inView) && ready}
       style={style}
+      data-landing-end={landingEnd || undefined}
     >
       {variant === 'mask' ? <span className={styles.maskInner}>{children}</span> : children}
     </Tag>

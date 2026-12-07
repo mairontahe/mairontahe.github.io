@@ -27,7 +27,7 @@ export function About() {
             </Reveal>
             <CubeAnchor className={styles.slot} name="about" />
           </div>
-          <Reveal className={styles.details} delay={0.15}>
+          <Reveal className={styles.details} delay={0.15} landingEnd>
             <div>
               <p className={styles.term}>Based in</p>
               <p>{site.location}</p>

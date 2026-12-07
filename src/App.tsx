@@ -5,6 +5,7 @@ import { EntryGate } from './components/gate/EntryGate';
 import { hasEntered, rememberEntered, sessionStore } from './components/gate/gateMemory';
 import { SectionNav } from './components/nav/SectionNav';
 import { About } from './sections/about/About';
+import { Certificates } from './sections/certificates/Certificates';
 import { Contact } from './sections/contact/Contact';
 import { Experience } from './sections/experience/Experience';
 import { Footer } from './sections/footer/Footer';
@@ -38,6 +39,7 @@ export default function App() {
           <About />
           <Stats />
           <Experience />
+          <Certificates />
           <Contact />
         </main>
         <Footer />

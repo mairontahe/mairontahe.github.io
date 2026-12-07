@@ -19,24 +19,9 @@
   padding: calc(var(--header-height) + 1.5rem) var(--gutter) var(--gutter);
 }
 
-.hero[data-expanded='true'] .anchor {
-  display: none;
-}
-
-.hero[data-expanded='true'] .intro {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.hero[data-expanded='true'] .name {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.25em;
-  /* "MAIRON TÄHE" is about 6.5 em wide: one line across the intro's width. Sized from the
-     container, not the viewport, so a scrollbar appearing cannot make it wrap and loop. */
-  font-size: min(calc(100cqi / 6.8), 16rem);
-}
-
 .icon {
+  /* Never squeezed by a long title, so every +/- is the same size. */
+  flex: none;
   display: grid;
   place-items: center;
   width: clamp(2.5rem, 3.6vw, 3.25rem);
@@ -130,7 +115,9 @@
 
 /* Beside the title, a fair distance from it; the +/- stays at the far right. */
 .slot {
-  flex: 0 0 clamp(5rem, 7vw, 7rem);
+  /* May shrink on narrow phones; the cube skips spots below its minimum size. */
+  flex: 0 1 clamp(5rem, 7vw, 7rem);
+  min-width: 0;
   align-self: stretch;
   min-height: 6rem;
   margin-right: auto;
@@ -177,5 +164,39 @@
 
   .intro {
     grid-template-columns: 1fr;
+  }
+
+  /* Tighter gaps leave the cube enough room beside a long, wrapped title. */
+  .slot {
+    margin-left: 0.75rem;
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 7.5vw, 1.75rem);
+  }
+
+  .toggle {
+    gap: 0.75rem;
+  }
+}
+
+/* On wider screens an open discipline takes the cube into its row and spreads the name across.
+   Phones keep the stacked layout: their rows are too narrow to hold the cube. */
+@media (min-width: 721px) {
+  .hero[data-expanded='true'] .anchor {
+    display: none;
+  }
+
+  .hero[data-expanded='true'] .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero[data-expanded='true'] .name {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.25em;
+    /* "MAIRON TÄHE" is about 6.5 em wide: one line across the intro's width. Sized from the
+       container, not the viewport, so a scrollbar appearing cannot make it wrap and loop. */
+    font-size: min(calc(100cqi / 6.8), 16rem);
   }
 }

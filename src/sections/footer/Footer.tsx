@@ -32,6 +32,9 @@ export function Footer() {
               {social.label}
             </a>
           ))}
+          <a className={styles.social} href={`mailto:${site.contact.email}`}>
+            Email
+          </a>
         </span>
         <a href="#top">Back to top</a>
       </div>

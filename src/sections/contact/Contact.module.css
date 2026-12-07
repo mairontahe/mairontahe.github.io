@@ -5,7 +5,9 @@
   gap: 1.5rem 2.5rem;
 }
 
-.address {
+.addresses {
+  display: grid;
+  gap: 0.4rem;
   color: var(--color-ink-soft);
   font-family: var(--font-mono);
   font-size: 0.875rem;
@@ -48,6 +50,12 @@
   scroll-margin-top: calc(2rem - var(--section-space));
 }
 
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
 .heading {
   max-width: 14ch;
   font-size: clamp(3rem, 9vw, 8.5rem);
@@ -55,11 +63,50 @@
   line-height: 0.95;
 }
 
+.mail {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  color: var(--color-ink);
+}
+
+.mail svg {
+  width: 1.15rem;
+}
+
+.mail:focus-visible .tip,
+.mail:hover .tip {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
 /* A fixed square after the address, so the cube sits beside it rather than far to the right. */
 .slot {
-  flex: 0 0 14rem;
+  flex: 0 0 12.6rem;
   align-self: stretch;
-  min-height: 14rem;
+  min-height: 12.6rem;
+  margin-left: 2rem;
+}
+
+/* "Send mail" label above the icon on hover or keyboard focus. */
+.tip {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 50%;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 0.25rem);
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
 }
 
 .wave {
@@ -72,6 +119,7 @@
 @media (max-width: 720px) {
   .slot {
     flex: 1 1 100%;
-    min-height: 10rem;
+    min-height: 9rem;
+    margin-left: 0;
   }
 }

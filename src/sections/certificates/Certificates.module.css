@@ -1,0 +1,105 @@
+.certificates {
+  padding: var(--section-space) var(--gutter) 0;
+  /* Section links land just above the label, not at the top of the large spacing. */
+  scroll-margin-top: calc(2rem - var(--section-space));
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  color: var(--color-ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.index {
+  align-self: start;
+  padding-top: 0.5rem;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.issuer {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  color: var(--color-ink);
+}
+
+.list {
+  list-style: none;
+}
+
+.main {
+  display: grid;
+  gap: 1rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  align-items: center;
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.row:first-child {
+  /* The section label's line already separates it from above. */
+  padding-top: 0;
+}
+
+.title {
+  font-size: clamp(1.5rem, 3.2vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.verify {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+
+.verify svg {
+  width: 0.9rem;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.verify:focus-visible svg,
+.verify:hover svg {
+  transform: rotate(45deg);
+}
+
+.verify:focus-visible,
+.verify:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+
+  .verify {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

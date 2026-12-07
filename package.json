@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
+    "dev:host": "vp dev --host",
     "build": "tsc --noEmit && vp build",
     "lint": "vp lint . && npm run lint:css",
     "lint:css": "node scripts/checks/css-order.mjs",

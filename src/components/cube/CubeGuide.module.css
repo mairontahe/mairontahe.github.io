@@ -12,7 +12,8 @@
   --cube-lit: #6f757c;
   --cube-accent: #4824ff;
   --cube-edge: black;
-  position: fixed;
+  /* Rides the page's own scrolling; the cube's position is kept in page coordinates. */
+  position: absolute;
   z-index: 5;
   top: 0;
   left: 0;

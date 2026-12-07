@@ -15,7 +15,7 @@ export type CubeControl = {
 };
 
 const maxSide = 384;
-const minSide = 56;
+const minSide = 48;
 /** Idle speed: one turn every 45 seconds, in the direction of the last fling. */
 const idleSpeed = (Math.PI * 2) / 45;
 /** Fastest fling, in radians per second. */
@@ -79,13 +79,17 @@ export function useCubeMotion(
       last = now;
       const control = controlRef.current;
 
-      // Where: the chosen layout spot, reached smoothly unless motion is reduced.
+      // Where: the chosen layout spot, reached smoothly unless motion is reduced. Positions are
+      // page coordinates and the frame scrolls with the page, so scrolling alone never moves the
+      // cube against its spot; only a change of spot or layout glides it.
+      const scroll = window.scrollY;
       const anchor = pickAnchor(readAnchors(), window.innerHeight, minSide);
       if (anchor) {
         const target = fitSquare(anchor.box, maxSide);
+        const targetTop = target.top + scroll;
         const snap = reducedMotion || !place.placed;
         place.left = snap ? target.left : approach(place.left, target.left, 7, seconds);
-        place.top = snap ? target.top : approach(place.top, target.top, 7, seconds);
+        place.top = snap ? targetTop : approach(place.top, targetTop, 7, seconds);
         place.side = snap ? target.side : approach(place.side, target.side, 7, seconds);
         place.placed = true;
       }
@@ -137,7 +141,9 @@ export function useCubeMotion(
       lean.tilt = approach(lean.tilt, pointer.tilt, 3, seconds);
 
       const visible =
-        place.side > 0 && place.top < window.innerHeight && place.top + place.side > 0;
+        place.side > 0 &&
+        place.top - scroll < window.innerHeight &&
+        place.top - scroll + place.side > 0;
       if (visible) {
         drawCubes(
           context,

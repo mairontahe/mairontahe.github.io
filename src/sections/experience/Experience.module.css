@@ -52,7 +52,9 @@
 }
 
 .headingTitle {
-  font-size: clamp(3rem, 9vw, 8rem);
+  /* Never squeezed by the cube spot beside it; the spot gives way instead. */
+  flex: none;
+  font-size: clamp(2rem, 10vw, 8rem);
   letter-spacing: -0.05em;
   text-transform: uppercase;
 }
@@ -118,6 +120,7 @@
 
 .slot {
   flex: 0 1 clamp(6rem, 14vw, 12rem);
+  min-width: 0;
   align-self: stretch;
   margin-left: auto;
 }

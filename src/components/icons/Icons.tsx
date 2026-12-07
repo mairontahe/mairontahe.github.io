@@ -27,6 +27,15 @@ export function ArrowUpRight(props: IconProps) {
 }
 
 /** A downward arrow for scroll cues. */
+/** An envelope with sharp corners, matching the site's square geometry. */
+export function Mail(props: IconProps) {
+  return (
+    <svg {...iconProps(props)}>
+      <path d="M3 6h18v12H3zM3 6l9 7 9-7" />
+    </svg>
+  );
+}
+
 export function ArrowDown(props: IconProps) {
   return (
     <svg {...iconProps(props)}>

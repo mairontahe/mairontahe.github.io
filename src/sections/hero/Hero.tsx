@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CubeAnchor } from '../../components/cube/CubeAnchor';
 import { ArrowDown, PlusMinus } from '../../components/icons/Icons';
 import { Reveal } from '../../components/reveal/Reveal';
@@ -18,6 +18,16 @@ type HeroProps = {
 export function Hero({ ready }: HeroProps) {
   const [openRole, setOpenRole] = useState<number | null>(null);
   const expanded = openRole !== null;
+  // Links back to the top (the header name, "Back to top") close any open discipline.
+  useEffect(() => {
+    const closeOnTopLink = (event: MouseEvent) => {
+      if (event.target instanceof Element && event.target.closest('a[href="#top"]')) {
+        setOpenRole(null);
+      }
+    };
+    document.addEventListener('click', closeOnTopLink);
+    return () => document.removeEventListener('click', closeOnTopLink);
+  }, []);
   const firstRef = useRef<HTMLSpanElement>(null);
   const lastRef = useRef<HTMLSpanElement>(null);
   const rolesRef = useRef<HTMLUListElement>(null);

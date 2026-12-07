@@ -1,0 +1,45 @@
+.button {
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: copy;
+  transition: color 0.3s var(--ease-out);
+}
+
+.button:hover {
+  color: var(--color-accent);
+}
+
+/* A small ink tag above the text; fades in when the text has been copied. */
+.notice {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 0;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(0.25rem);
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+
+.notice:empty {
+  padding: 0;
+}
+
+.notice[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+.wrap {
+  position: relative;
+  display: inline-flex;
+}

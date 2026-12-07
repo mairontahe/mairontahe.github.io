@@ -23,6 +23,18 @@ export type Role = {
   summary?: string;
 };
 
+export type Certificate = {
+  title: string;
+  /** Who issued it; omit when unknown. */
+  issuer?: string;
+  /** When it was earned, such as `Apr 2021`, or a course's span. */
+  period: string;
+  /** The credential ID; omit until it is known. */
+  credentialId?: string;
+  /** Where the certificate can be verified. Rows with one show a "Verify" link. */
+  url?: string;
+};
+
 export type Section = {
   id: string;
   label: string;
@@ -47,9 +59,10 @@ export type SiteContent = {
     main: { label: string; areas: string[] };
     familiar: { label: string; areas: string[] };
   };
+  certificates: Certificate[];
   /** Tools and techniques, shown in the Experience ribbon. */
   skills: string[];
-  contact: { heading: string; action: string; url: string };
+  contact: { heading: string; action: string; url: string; email: string };
   socials: { label: string; url: string }[];
 };
 
@@ -61,6 +74,7 @@ export const sections: Section[] = [
   { id: 'about', label: 'About' },
   { id: 'stats', label: 'Stats' },
   { id: 'experience', label: 'Experience' },
+  { id: 'certificates', label: 'Certificates' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -83,16 +97,17 @@ export const site: SiteContent = {
     },
   ],
   bio: {
-    lead: "I'm a software engineer from Tartu, with past experience in product development and machine learning teams.",
+    lead: "I'm a software engineer from Tartu, with past experience in Product & Machine Learning teams.",
     body: [
-      'Over the past four years I have built and improved products, developing front-end solutions while contributing to broader system design, occasionally including context engineering.  experience is in Identity Verification and E-commerce.',
-      'I have also spent considerable time on back-end and DevOps work: designing database schemas, APIs, CI/CD and monitoring.',
+      "Over the past four years I've helped build and improve various products, developing front-end solutions while contributing to broader system design, occasionally including context engineering. ",
+      "Most recently I've worked in the Identity Verification and E\u2011commerce space, with personal algotrading project currently in progress.",
+      'Earlier experience includes ML training cycles, data analytics, annotation workflow development and establishing a team focused on streamlining machine learning processes. I have also spent considerable time on back-end and DevOps work: designing database schemas, APIs, CI/CD and monitoring.',
       'My goal is to deliver high-quality software, drawing on both front-end and back-end development and a strong foundation in machine learning.',
     ],
   },
   stats: [
     { value: 4, suffix: '+', label: 'Years building software' },
-    { value: 6, suffix: '+', label: 'Years in product and ML teams' },
+    { value: 6, suffix: '+', label: 'Years in Product and Engineering teams' },
     { value: 4, suffix: '', label: 'Roles at Miros and Veriff' },
   ],
   experience: [
@@ -140,20 +155,35 @@ export const site: SiteContent = {
   skills: [
     'React',
     'TypeScript',
-    'GraphQL',
+    'Figma',
+    'GraphQL / REST',
     'PostgreSQL',
     'Python',
-    'SQL',
     'CI/CD',
-    'Figma',
-    'Context engineering',
+    'Monitoring / On-call',
+    'Docker',
     'MLOps',
+    'Agentic workflows',
     'Data analysis',
   ],
   contact: {
     heading: "Let's build something worth remembering.",
     action: 'Connect on LinkedIn',
     url: linkedIn,
+    email: 'myrone@murena.io',
   },
+  certificates: [
+    {
+      title: 'React in-depth: course for experienced JavaScript users',
+      period: 'Sep 2026 – Nov 2026',
+    },
+    {
+      title: 'Typescript - Learn the fundamentals',
+      issuer: 'Coursera',
+      period: 'Apr 2021',
+      credentialId: 'AJHBQFZ8DXQ6',
+      url: 'https://www.coursera.org/account/accomplishments/certificate/AJHBQFZ8DXQ6',
+    },
+  ],
   socials: [{ label: 'LinkedIn', url: linkedIn }],
 };
