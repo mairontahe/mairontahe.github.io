@@ -45,6 +45,8 @@
   border-radius: var(--radius);
   background: var(--color-ink);
   color: var(--color-paper);
+  /* Keeps the photo's stacking inside the card (see the parallax rule for narrow screens). */
+  isolation: isolate;
 }
 
 /* Darkens the foot of the photo so the caption stays readable. */
@@ -155,6 +157,20 @@
   .grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  /*
+   * Spare photo above and below the frame for the scroll parallax (useParallax): a tenth of
+   * the frame's height each side. Vertical margins follow the width, and the 4:5 frame is
+   * 1.25 times as tall as it is wide, so a tenth of the height is 12.5% of the width.
+   * The negative z-index keeps the moving photo under the caption's gradient.
+   */
+  .photo {
+    position: relative;
+    z-index: -1;
+    height: 120%;
+    margin-top: -12.5%;
+    will-change: transform;
   }
 
   .slot {

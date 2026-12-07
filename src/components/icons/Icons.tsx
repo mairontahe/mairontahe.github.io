@@ -44,6 +44,15 @@ export function ArrowDown(props: IconProps) {
   );
 }
 
+/** An upward arrow for links back to the top of the page. */
+export function ArrowUp(props: IconProps) {
+  return (
+    <svg {...iconProps(props)}>
+      <path d="M12 20V4M5 11l7-7 7 7" />
+    </svg>
+  );
+}
+
 /** A plus sign whose vertical bar folds away into a minus sign when `open`. */
 export function PlusMinus({ open, ...props }: IconProps & { open: boolean }) {
   return (

@@ -6,16 +6,11 @@ import { site } from '../../content/site';
 import { useFlip } from '../../lib/flip/useFlip';
 import styles from './Hero.module.css';
 
-type HeroProps = {
-  /** False while the entry gate still covers the page. */
-  ready: boolean;
-};
-
 /**
  * Opening screen: the owner's name beside the cube, then the two disciplines as expandable rows.
  * Opening a discipline sends the cube into its row and spreads the name across the full width.
  */
-export function Hero({ ready }: HeroProps) {
+export function Hero() {
   const [openRole, setOpenRole] = useState<number | null>(null);
   const expanded = openRole !== null;
   // Links back to the top (the header name, "Back to top") close any open discipline.
@@ -49,26 +44,12 @@ export function Hero({ ready }: HeroProps) {
       <div className={styles.intro}>
         <h1 className={styles.name} id="hero-title">
           <span className={styles.line} ref={firstRef}>
-            <Reveal
-              as="span"
-              className={styles.mask}
-              variant="mask"
-              ready={ready}
-              trigger="ready"
-              delay={0.1}
-            >
+            <Reveal as="span" className={styles.mask} variant="mask" delay={0.1}>
               {site.name.first}
             </Reveal>
           </span>
           <span className={styles.line} ref={lastRef}>
-            <Reveal
-              as="span"
-              className={styles.mask}
-              variant="mask"
-              ready={ready}
-              trigger="ready"
-              delay={0.2}
-            >
+            <Reveal as="span" className={styles.mask} variant="mask" delay={0.2}>
               {site.name.last}
             </Reveal>
           </span>
@@ -92,8 +73,6 @@ export function Hero({ ready }: HeroProps) {
                   as="span"
                   className={styles.title}
                   variant="mask"
-                  ready={ready}
-                  trigger="ready"
                   delay={0.35 + index * 0.12}
                 >
                   {discipline.title}
@@ -117,7 +96,7 @@ export function Hero({ ready }: HeroProps) {
           );
         })}
       </ul>
-      <Reveal className={styles.footer} ready={ready} trigger="ready" delay={0.7}>
+      <Reveal className={styles.footer} delay={0.7}>
         <a className={styles.scrollCue} href="#about">
           <ArrowDown />
           <span>Scroll to explore</span>

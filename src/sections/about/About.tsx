@@ -3,10 +3,13 @@ import { Diamond } from '../../components/decor/Decor';
 import { Reveal } from '../../components/reveal/Reveal';
 import { SectionLabel } from '../../components/section-label/SectionLabel';
 import { site } from '../../content/site';
+import { useParallax } from '../../lib/parallax/useParallax';
 import styles from './About.module.css';
 
 /** Short introduction beside a portrait card. */
 export function About() {
+  // In the one-column layout the portrait lags the scroll a little (see About.module.css).
+  const photoRef = useParallax<HTMLImageElement>({ factor: 0.12, media: '(max-width: 860px)' });
   const initials = `${site.name.first[0] ?? ''}${site.name.last[0] ?? ''}`;
   return (
     <section className={styles.about} id="about" aria-labelledby="about-title">
@@ -43,6 +46,7 @@ export function About() {
         <Reveal as="figure" className={styles.card} delay={0.2}>
           {site.portrait ? (
             <img
+              ref={photoRef}
               className={styles.photo}
               src={site.portrait}
               alt={`Portrait of ${site.name.first} ${site.name.last}`}

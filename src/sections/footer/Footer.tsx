@@ -1,4 +1,5 @@
 import { Diamond } from '../../components/decor/Decor';
+import { ArrowUp } from '../../components/icons/Icons';
 import { copyrightYear, site } from '../../content/site';
 import styles from './Footer.module.css';
 
@@ -36,7 +37,10 @@ export function Footer() {
             Email
           </a>
         </span>
-        <a href="#top">Back to top</a>
+        <a className={styles.top} href="#top">
+          <ArrowUp />
+          <span>Back to top</span>
+        </a>
       </div>
     </footer>
   );

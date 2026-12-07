@@ -16,10 +16,6 @@
   text-transform: uppercase;
 }
 
-.marquee:hover .track {
-  animation-play-state: paused;
-}
-
 .run {
   display: flex;
   flex: none;
