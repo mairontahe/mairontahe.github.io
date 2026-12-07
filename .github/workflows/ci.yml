@@ -1,17 +1,26 @@
 name: CI
 
+# Every push to main and every pull request runs the checks and builds the site.
+# Deploying to https://mairontahe.github.io/ is manual: open Actions → CI → "Run workflow"
+# on main. That run repeats the checks and the build, then publishes the build to Pages.
+
 on:
   push:
     branches:
       - main
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  checks:
-    name: Checks and unit tests
+  lint:
+    name: Format and lint
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -32,11 +41,49 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
-      - name: Lint, type-check and check CSS rule order
+      - name: Lint and check CSS rule order
         run: npm run lint
 
-      - name: Build
-        run: npm run build
+  typecheck:
+    name: Type-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Type-check
+        run: npm run test:typecheck
+
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
 
       - name: Run unit tests
         run: npm run test:unit
@@ -66,9 +113,37 @@ jobs:
       - name: Run end-to-end tests
         run: npm run test:e2e
 
+  build:
+    name: Build site
+    needs: [lint, typecheck]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
   container:
     name: Container build and smoke test
-    needs: [checks, e2e]
+    needs: [lint, typecheck]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -87,3 +162,23 @@ jobs:
 
       - name: Smoke-test image
         run: node scripts/container/smoke.mjs mt-p:ci
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: [build, unit, e2e]
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
