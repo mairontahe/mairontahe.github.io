@@ -1,0 +1,17 @@
+# Local run of the production image: docker compose -f config/container/compose.yaml up --build
+services:
+  web:
+    build:
+      context: ../..
+      dockerfile: config/container/Dockerfile
+    image: mt-p:local
+    ports:
+      - '8080:8080'
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

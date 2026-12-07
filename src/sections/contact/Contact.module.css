@@ -1,0 +1,74 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+}
+
+.address {
+  color: var(--color-ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.1rem, 2vw, 1.6rem) clamp(1.75rem, 3vw, 2.75rem);
+  border-radius: var(--radius);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transition:
+    background 0.35s var(--ease-out),
+    color 0.35s var(--ease-out);
+}
+
+.button svg {
+  transition: transform 0.5s var(--ease-out);
+}
+
+.button:hover svg,
+.button:focus-visible svg {
+  transform: rotate(45deg);
+}
+
+.button:hover,
+.button:focus-visible {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+.contact {
+  padding: var(--section-space) var(--gutter);
+}
+
+.heading {
+  max-width: 14ch;
+  font-size: clamp(3rem, 9vw, 8.5rem);
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.slot {
+  flex: 1 1 8rem;
+  align-self: stretch;
+  min-height: 14rem;
+}
+
+.wave {
+  width: min(100%, 32rem);
+  height: 2.5rem;
+  margin-block: clamp(2rem, 4vw, 3.5rem);
+  color: var(--color-accent);
+}
+
+@media (max-width: 720px) {
+  .slot {
+    flex-basis: 100%;
+    min-height: 10rem;
+  }
+}

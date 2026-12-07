@@ -1,0 +1,4 @@
+/* Spots only mark layout space; clicks go to whatever lies beneath them. */
+.anchor {
+  pointer-events: none;
+}

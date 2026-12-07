@@ -1,0 +1,179 @@
+.anchor {
+  align-self: stretch;
+  min-height: 10rem;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: 2rem;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: calc(var(--header-height) + 1.5rem) var(--gutter) var(--gutter);
+}
+
+.hero[data-expanded='true'] .anchor {
+  display: none;
+}
+
+.hero[data-expanded='true'] .intro {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero[data-expanded='true'] .name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.25em;
+  /* "MAIRON TÄHE" is about 6.5 em wide: one line across the intro's width. Sized from the
+     container, not the viewport, so a scrollbar appearing cannot make it wrap and loop. */
+  font-size: min(calc(100cqi / 6.8), 16rem);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: clamp(2.5rem, 3.6vw, 3.25rem);
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  transition:
+    background 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+
+.intro {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: stretch;
+}
+
+.line {
+  display: block;
+}
+
+/* Room above the letters for the umlaut, which the reveal mask would otherwise clip. */
+.mask {
+  margin-top: -0.2em;
+  padding-top: 0.2em;
+}
+
+.name {
+  display: grid;
+  align-content: center;
+  font-size: clamp(4rem, 12.5vw, 12rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  /* About 1, so the umlaut in the surname clears the line above. */
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease-out);
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0.6s;
+}
+
+.role {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.role[data-open='true'] .icon,
+.toggle:hover .icon {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.role[data-open='true'] .panel {
+  grid-template-rows: 1fr;
+}
+
+.role[data-open='true'] .panelInner {
+  visibility: visible;
+}
+
+.roles {
+  align-self: end;
+  list-style: none;
+}
+
+.scrollCue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.scrollCue svg {
+  animation: bob 2s var(--ease-in-out) infinite;
+}
+
+/* Beside the title, a fair distance from it; the +/- stays at the far right. */
+.slot {
+  flex: 0 0 clamp(5rem, 7vw, 7rem);
+  align-self: stretch;
+  min-height: 6rem;
+  margin-right: auto;
+  margin-left: clamp(1.5rem, 4vw, 4rem);
+}
+
+.summary {
+  max-width: 38rem;
+  padding-bottom: clamp(1rem, 2vw, 1.75rem);
+  color: var(--color-ink-soft);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+.title {
+  font-size: clamp(1.75rem, 4.2vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 100%;
+  padding-block: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(0.3rem);
+  }
+}
+
+@media (max-width: 720px) {
+  .anchor {
+    min-height: 8rem;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+  }
+}

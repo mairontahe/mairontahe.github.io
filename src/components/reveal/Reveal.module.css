@@ -1,0 +1,28 @@
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.mask[data-visible='true'] .maskInner {
+  transform: translateY(0);
+}
+
+.maskInner {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 1.1s var(--ease-out) var(--reveal-delay);
+}
+
+.rise {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.9s var(--ease-out) var(--reveal-delay),
+    transform 0.9s var(--ease-out) var(--reveal-delay);
+}
+
+.rise[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+}

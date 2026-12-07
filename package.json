@@ -1,0 +1,41 @@
+{
+  "name": "mt-p",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "tsc --noEmit && vp build",
+    "lint": "vp lint . && npm run lint:css",
+    "lint:css": "node scripts/checks/css-order.mjs",
+    "format": "vp fmt .",
+    "format:check": "vp fmt --check .",
+    "preview": "vp preview",
+    "test": "npm run test:typecheck && npm run test:unit && npm run test:e2e",
+    "test:typecheck": "tsc --noEmit",
+    "test:unit": "vp test",
+    "test:e2e": "playwright test --config config/tools/playwright.config.ts",
+    "check": "vp check",
+    "image:build": "docker build --file config/container/Dockerfile --tag mt-p:local .",
+    "image:smoke": "node scripts/container/smoke.mjs mt-p:local"
+  },
+  "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "5.3.1",
+    "@fontsource/dm-mono": "5.3.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "24.13.3",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "@vitejs/plugin-react": "6.1.1",
+    "typescript": "6.0.3",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+    "vite-plus": "1.9.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"
+  }
+}

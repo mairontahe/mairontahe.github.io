@@ -1,0 +1,72 @@
+import { CubeAnchor } from '../../components/cube/CubeAnchor';
+import { Diamond } from '../../components/decor/Decor';
+import { Reveal } from '../../components/reveal/Reveal';
+import { SectionLabel } from '../../components/section-label/SectionLabel';
+import { site } from '../../content/site';
+import styles from './About.module.css';
+
+/** Short introduction beside a portrait card. */
+export function About() {
+  const initials = `${site.name.first[0] ?? ''}${site.name.last[0] ?? ''}`;
+  return (
+    <section className={styles.about} id="about" aria-labelledby="about-title">
+      <SectionLabel index={1} label="About" />
+      <div className={styles.grid}>
+        <div className={styles.copy}>
+          <h2 className="visually-hidden" id="about-title">
+            About
+          </h2>
+          <Reveal as="p" className={styles.lead}>
+            {site.bio.lead}
+          </Reveal>
+          <div className={styles.bodyRow}>
+            <Reveal className={styles.body} delay={0.1}>
+              {site.bio.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </Reveal>
+            <CubeAnchor className={styles.slot} name="about" />
+          </div>
+          <Reveal className={styles.details} delay={0.15}>
+            <div>
+              <p className={styles.term}>Based in</p>
+              <p>{site.location}</p>
+            </div>
+            <div>
+              <p className={styles.term}>Focus</p>
+              <p>{site.capabilities.join(', ')}</p>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal as="figure" className={styles.card} delay={0.2}>
+          {site.portrait ? (
+            <img
+              className={styles.photo}
+              src={site.portrait}
+              alt={`Portrait of ${site.name.first} ${site.name.last}`}
+              width={1000}
+              height={1250}
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <div className={styles.monogram} aria-hidden="true">
+              {initials}
+            </div>
+          )}
+          <Diamond className={styles.mark} />
+          <figcaption className={styles.caption}>
+            <span>
+              {site.name.first} {site.name.last}
+            </span>
+            <span className={styles.trail} aria-hidden="true">
+              <Diamond />
+              <Diamond />
+              <Diamond />
+            </span>
+          </figcaption>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,15 @@
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+.icon[data-open='true'] .vertical {
+  transform: scaleY(0);
+}
+
+.vertical {
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: transform 0.45s var(--ease-out);
+}

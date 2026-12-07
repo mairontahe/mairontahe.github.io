@@ -1,0 +1,27 @@
+.canvas {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* Colours chosen for the header's difference blend: light faces read as dark on the paper
+   background and as light on dark panels, like the header text. No accent: it would invert. */
+.mini {
+  --cube-shadow: #7a8090;
+  --cube-lit: #eceff3;
+  --cube-accent: #eceff3;
+  /* Black lines turn into the background colour under the blend, reading as gaps. */
+  --cube-edge: #000000;
+  display: block;
+  margin-right: 0.5rem;
+}
+
+@media (max-width: 720px) {
+  /* The mobile header is not blended, so it uses the page cube's colours. */
+  .mini {
+    --cube-shadow: var(--color-ink);
+    --cube-lit: #c3cad6;
+    --cube-accent: var(--color-accent);
+    --cube-edge: var(--color-paper);
+  }
+}

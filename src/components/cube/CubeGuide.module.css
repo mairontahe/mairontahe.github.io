@@ -1,0 +1,28 @@
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.frame {
+  --cube-shadow: var(--color-ink);
+  --cube-lit: #a7aeb9;
+  --cube-accent: var(--color-accent);
+  --cube-edge: var(--color-paper);
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: var(--radius);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.frame[data-dragging='true'] {
+  cursor: grabbing;
+}

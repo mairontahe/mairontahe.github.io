@@ -1,0 +1,47 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  white-space: nowrap;
+}
+
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--color-ink);
+  padding-block: clamp(0.9rem, 2vw, 1.4rem);
+  font-size: clamp(1.75rem, 4.5vw, 3.75rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+.run {
+  display: flex;
+  flex: none;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-right: clamp(1.5rem, 3vw, 3rem);
+  list-style: none;
+}
+
+.separator {
+  width: 0.45em;
+  height: 0.45em;
+  color: var(--color-accent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: loop 28s linear infinite;
+}
+
+@keyframes loop {
+  to {
+    transform: translateX(-50%);
+  }
+}

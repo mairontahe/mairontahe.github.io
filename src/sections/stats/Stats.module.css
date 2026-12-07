@@ -1,0 +1,61 @@
+.figure {
+  font-size: clamp(4.5rem, 8.5vw, 8.5rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+
+.label {
+  color: var(--color-paper-soft);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: clamp(3rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem);
+  list-style: none;
+}
+
+.list[data-visible='true'] .rule {
+  transform: scaleX(1);
+}
+
+.rule {
+  display: block;
+  height: 1px;
+  margin-block: 1.5rem 1rem;
+  background: var(--color-paper);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s var(--ease-out);
+}
+
+.stat:nth-child(2) .rule {
+  transition-delay: 0.15s;
+}
+
+.stat:nth-child(3) .rule {
+  transition-delay: 0.3s;
+}
+
+.stats {
+  /* Above the page cube's layer (5), so the cube passes behind the dark panel; below the
+     header (10). */
+  position: relative;
+  z-index: 6;
+  margin-inline: clamp(0.5rem, 1.5vw, 1.25rem);
+  padding: var(--section-space) var(--gutter);
+  border-radius: clamp(0.5rem, 1vw, 0.75rem);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  --focus-color: var(--color-signal);
+}
+
+.suffix {
+  color: var(--color-signal);
+}

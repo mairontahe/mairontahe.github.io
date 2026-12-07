@@ -1,0 +1,40 @@
+import { Diamond } from '../../components/decor/Decor';
+import { copyrightYear, site } from '../../content/site';
+import styles from './Footer.module.css';
+
+/** Capability columns, the oversized name, and the closing line with LinkedIn. */
+export function Footer() {
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.columns}>
+        {site.capabilities.map((capability) => (
+          <div className={styles.column} key={capability}>
+            <Diamond className={styles.divider} />
+            <p>{capability}</p>
+          </div>
+        ))}
+      </div>
+      <p className={styles.name} aria-label={`${site.name.first} ${site.name.last}`}>
+        <span aria-hidden="true">{site.name.first}</span>
+        <span aria-hidden="true">{site.name.last}</span>
+      </p>
+      <div className={styles.legal}>
+        <span className={styles.credits}>
+          <span>Portfolio ©{copyrightYear}</span>
+          {site.socials.map((social) => (
+            <a
+              className={styles.social}
+              href={social.url}
+              key={social.label}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {social.label}
+            </a>
+          ))}
+        </span>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+  );
+}

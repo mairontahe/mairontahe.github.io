@@ -1,0 +1,144 @@
+.about {
+  padding: var(--section-space) var(--gutter);
+}
+
+.body {
+  display: grid;
+  gap: 1rem;
+  color: var(--color-ink-soft);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.6;
+}
+
+.bodyRow {
+  display: grid;
+  grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.caption {
+  position: absolute;
+  inset: auto 1.25rem 1.25rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card {
+  position: relative;
+  /* Not stretched to the text column's height, which would widen it past its column. */
+  align-self: start;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* Darkens the foot of the photo so the caption stays readable. */
+.card::before {
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(to bottom, transparent, rgb(11 13 18 / 72%));
+  content: '';
+}
+
+.copy {
+  display: grid;
+  align-content: space-between;
+  gap: 2.5rem;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: stretch;
+}
+
+.lead {
+  font-size: clamp(1.6rem, 3.4vw, 3.1rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-indent: 15%;
+}
+
+.mark {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 1rem;
+  color: var(--color-signal);
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: clamp(6rem, 14vw, 12rem);
+  font-weight: 600;
+  letter-spacing: -0.08em;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Softens the photo's colours by a quarter so it sits calmly beside the paper palette. */
+  filter: saturate(0.75);
+}
+
+.slot {
+  min-height: 8rem;
+}
+
+.term {
+  margin-bottom: 0.35rem;
+  color: var(--color-ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.trail {
+  display: flex;
+  gap: 0.4rem;
+  color: var(--color-signal);
+}
+
+.trail svg {
+  width: 0.55rem;
+}
+
+@media (max-width: 860px) {
+  .bodyRow {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    max-width: 26rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .slot {
+    display: none;
+  }
+}

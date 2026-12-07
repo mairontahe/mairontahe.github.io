@@ -1,0 +1,19 @@
+# Allow only production build inputs and runtime configuration.
+**
+!package.json
+!package-lock.json
+!index.html
+!tsconfig.json
+!vite.config.ts
+!public/
+!public/**
+!src/
+!src/**
+!config/
+!config/container/
+!config/container/Caddyfile
+**/*.spec.*
+**/node_modules
+**/.env*
+**/*.pem
+**/*.key
