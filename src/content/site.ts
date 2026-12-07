@@ -37,8 +37,16 @@ export type SiteContent = {
   bio: { lead: string; body: string[] };
   stats: Stat[];
   experience: Role[];
-  /** Broad areas of practice, shown in About and the footer. */
+  /** Broad areas of practice, shown in the footer. */
   capabilities: string[];
+  /**
+   * About's focus details: the main areas of work, and areas known well enough to contribute to
+   * but not in depth.
+   */
+  focus: {
+    main: { label: string; areas: string[] };
+    familiar: { label: string; areas: string[] };
+  };
   /** Tools and techniques, shown in the Experience ribbon. */
   skills: string[];
   contact: { heading: string; action: string; url: string };
@@ -125,6 +133,10 @@ export const site: SiteContent = {
     },
   ],
   capabilities: ['Front-end', 'Back-end & DevOps', 'Machine learning'],
+  focus: {
+    main: { label: 'Main focus', areas: ['Front-end', 'Back-end'] },
+    familiar: { label: 'Also familiar with', areas: ['DevOps', 'Machine learning'] },
+  },
   skills: [
     'React',
     'TypeScript',

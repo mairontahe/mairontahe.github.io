@@ -44,6 +44,8 @@
 
 .contact {
   padding: var(--section-space) var(--gutter);
+  /* Section links land just above the label, not at the top of the large spacing. */
+  scroll-margin-top: calc(2rem - var(--section-space));
 }
 
 .heading {
@@ -53,8 +55,9 @@
   line-height: 0.95;
 }
 
+/* A fixed square after the address, so the cube sits beside it rather than far to the right. */
 .slot {
-  flex: 1 1 8rem;
+  flex: 0 0 14rem;
   align-self: stretch;
   min-height: 14rem;
 }
@@ -68,7 +71,7 @@
 
 @media (max-width: 720px) {
   .slot {
-    flex-basis: 100%;
+    flex: 1 1 100%;
     min-height: 10rem;
   }
 }

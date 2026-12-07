@@ -32,10 +32,12 @@ export function About() {
               <p className={styles.term}>Based in</p>
               <p>{site.location}</p>
             </div>
-            <div>
-              <p className={styles.term}>Focus</p>
-              <p>{site.capabilities.join(', ')}</p>
-            </div>
+            {[site.focus.main, site.focus.familiar].map((group) => (
+              <div key={group.label}>
+                <p className={styles.term}>{group.label}</p>
+                <p>{group.areas.join(', ')}</p>
+              </div>
+            ))}
           </Reveal>
         </div>
         <Reveal as="figure" className={styles.card} delay={0.2}>

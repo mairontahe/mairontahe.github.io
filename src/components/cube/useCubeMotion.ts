@@ -3,7 +3,7 @@ import { usePrefersReducedMotion } from '../../lib/motion/usePrefersReducedMotio
 import { approach, fitSquare, pickAnchor, type Anchor } from '../../lib/placement/placement';
 import { drawCubes, readCubePalette } from '../../lib/voxels/draw';
 import { multiply, rotationX, rotationY, turnBy } from '../../lib/voxels/rotation';
-import { pageBlock, pageDensity } from './cubeShape';
+import { pageBlock, pageDensity, roleBlock } from './cubeShape';
 
 /** Shared with the component's event handlers; the animation loop reads and clears it. */
 export type CubeControl = {
@@ -21,6 +21,8 @@ const idleSpeed = (Math.PI * 2) / 45;
 /** Fastest fling, in radians per second. */
 const maxSpeed = 9;
 const restingTilt = 0.12;
+/** Starting turn about the vertical axis: 135 degrees. */
+const startTurn = (Math.PI * 3) / 4;
 const pointerReach = { spin: 0.5, tilt: 0.25 };
 
 function readAnchors(): Anchor[] {
@@ -54,7 +56,8 @@ export function useCubeMotion(
 
     let palette = readCubePalette(canvas);
     const place = { left: 0, top: 0, side: 0, placed: false };
-    let orientation = rotationX(restingTilt);
+    // Starts a quarter turn round the vertical axis, then tilted slightly towards the viewer.
+    let orientation = multiply(rotationX(restingTilt), rotationY(startTurn));
     // Current turning speed and the direction the cube drifts in when left alone.
     const velocity = { across: idleSpeed, down: 0 };
     const drift = { across: 1, down: 0 };
@@ -90,10 +93,17 @@ export function useCubeMotion(
       frame.style.width = `${place.side}px`;
       frame.style.height = `${place.side}px`;
       // A different attribute from the spots', so the frame never counts itself as a spot.
-      frame.dataset.cubeAt = anchor?.name ?? '';
+      const spot = anchor?.name ?? '';
+      if (frame.dataset.cubeAt !== spot) {
+        frame.dataset.cubeAt = spot;
+        // Spots may set their own colours in CSS, so read them again on arrival.
+        palette = readCubePalette(canvas);
+      }
 
       // How dense: thins out towards the bottom of the page.
-      const faces = pageBlock.facesAt(pageDensity());
+      // Beside a discipline's title the cube is small, so it switches to the coarser block.
+      const block = frame.dataset.cubeAt?.startsWith('role-') ? roleBlock : pageBlock;
+      const faces = block.facesAt(pageDensity());
 
       // How it turns: follow the drag, then coast and settle into a slow drift.
       const { pending, push } = control;
@@ -137,7 +147,7 @@ export function useCubeMotion(
           multiply(rotationX(lean.tilt), multiply(rotationY(lean.spin), orientation)),
           palette,
           maxSide,
-          pageBlock.extent,
+          block.extent,
           Math.min(0.75 * (maxSide / Math.max(place.side, 1)), 3),
         );
       }

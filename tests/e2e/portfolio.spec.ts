@@ -237,3 +237,18 @@ test('opening a discipline spreads the name across the page, and closing restore
   await expect(page.locator('#top')).toHaveAttribute('data-expanded', 'false');
   await expect.poll(oneLine).toBe(false);
 });
+
+test('section links land with the section label just under the header', async ({
+  page,
+  isMobile,
+}) => {
+  await enter(page);
+  if (isMobile) await page.getByRole('button', { name: 'Menu' }).click();
+  await page
+    .getByRole('navigation', { name: 'Sections' })
+    .getByRole('link', { name: /About/ })
+    .click();
+  const label = page.locator('#about > *').first();
+  await expect.poll(async () => Math.round((await label.boundingBox())?.y ?? -1)).toBeLessThan(160);
+  expect((await label.boundingBox())?.y).toBeGreaterThan(60);
+});

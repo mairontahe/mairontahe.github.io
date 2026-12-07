@@ -6,10 +6,12 @@
 }
 
 .frame {
-  --cube-shadow: var(--color-ink);
-  --cube-lit: #a7aeb9;
-  --cube-accent: var(--color-accent);
-  --cube-edge: var(--color-paper);
+  /* Near-black block: faces shade from black on the side away from the light to a dark charcoal
+     facing it, so the three sides stay distinct; dark edges keep the cubes from glowing. */
+  --cube-shadow: black;
+  --cube-lit: #6f757c;
+  --cube-accent: #4824ff;
+  --cube-edge: black;
   position: fixed;
   z-index: 5;
   top: 0;

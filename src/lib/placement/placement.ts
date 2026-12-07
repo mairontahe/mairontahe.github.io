@@ -58,7 +58,7 @@ export function pickAnchor(
   return picked;
 }
 
-export const densityRange = { top: 0.69, bottom: 0.22 };
+export const densityRange = { top: 0.6, bottom: 0.22 };
 
 /** The share of cubes shown at `progress` through the page, from 0 (top) to 1 (bottom). */
 export function densityForScroll(progress: number): number {

@@ -40,6 +40,8 @@
 
 .experience {
   padding-block: var(--section-space);
+  /* Section links land just above the label, not at the top of the large spacing. */
+  scroll-margin-top: calc(2rem - var(--section-space));
 }
 
 .heading {

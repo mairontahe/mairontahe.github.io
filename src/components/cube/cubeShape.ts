@@ -44,8 +44,11 @@ function createBlock({ size, seed, accent, glass }: BlockOptions): Block {
   };
 }
 
-/** The page cube: a fine 9 × 9 × 9 block with scattered accent and see-through cubes. */
-export const pageBlock = createBlock({ size: 9, seed: 11, accent: 0.12, glass: 0.18 });
+/** The page cube: a 6 × 6 × 6 block with scattered accent and see-through cubes. */
+export const pageBlock = createBlock({ size: 6, seed: 11, accent: 0.12, glass: 0.18 });
+
+/** The page cube beside a discipline's title: a coarser 5 × 5 × 5 block that reads at that size. */
+export const roleBlock = createBlock({ size: 5, seed: 11, accent: 0.12, glass: 0.18 });
 
 /** The header miniature: drawn as a solid 3 × 3 × 3 block, so its turning reads at icon size. */
 export const miniBlock = createBlock({ size: 3, seed: 5, accent: 0 });

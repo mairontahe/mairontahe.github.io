@@ -18,7 +18,7 @@ export function Backdrop() {
           <linearGradient id="backdrop-stroke" x1="0" x2="1" y1="0" y2="0">
             <stop offset="0" stopColor="var(--color-ink)" stopOpacity="0.05" />
             <stop offset="0.45" stopColor="var(--color-ink)" stopOpacity="0.1" />
-            <stop offset="1" stopColor="var(--color-accent)" stopOpacity="0.28" />
+            <stop offset="1" stopColor="var(--color-accent)" stopOpacity="0.34" />
           </linearGradient>
         </defs>
         <g stroke="url(#backdrop-stroke)">
