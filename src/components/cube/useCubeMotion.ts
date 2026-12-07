@@ -3,7 +3,7 @@ import { usePrefersReducedMotion } from '../../lib/motion/usePrefersReducedMotio
 import { approach, fitSquare, pickAnchor, type Anchor } from '../../lib/placement/placement';
 import { drawCubes, readCubePalette } from '../../lib/voxels/draw';
 import { multiply, rotationX, rotationY, turnBy } from '../../lib/voxels/rotation';
-import { pageBlock, pageDensity, roleBlock } from './cubeShape';
+import { pageBlock, pageDensity } from './cubeShape';
 
 /** Shared with the component's event handlers; the animation loop reads and clears it. */
 export type CubeControl = {
@@ -21,8 +21,8 @@ const idleSpeed = (Math.PI * 2) / 45;
 /** Fastest fling, in radians per second. */
 const maxSpeed = 9;
 const restingTilt = 0.12;
-/** Starting turn about the vertical axis: 135 degrees. */
-const startTurn = (Math.PI * 3) / 4;
+/** Starting turn about the vertical axis: 90 degrees. */
+const startTurn = (Math.PI * 2) / 4;
 const pointerReach = { spin: 0.5, tilt: 0.25 };
 
 function readAnchors(): Anchor[] {
@@ -101,9 +101,7 @@ export function useCubeMotion(
       }
 
       // How dense: thins out towards the bottom of the page.
-      // Beside a discipline's title the cube is small, so it switches to the coarser block.
-      const block = frame.dataset.cubeAt?.startsWith('role-') ? roleBlock : pageBlock;
-      const faces = block.facesAt(pageDensity());
+      const faces = pageBlock.facesAt(pageDensity());
 
       // How it turns: follow the drag, then coast and settle into a slow drift.
       const { pending, push } = control;
@@ -147,7 +145,7 @@ export function useCubeMotion(
           multiply(rotationX(lean.tilt), multiply(rotationY(lean.spin), orientation)),
           palette,
           maxSide,
-          block.extent,
+          pageBlock.extent,
           Math.min(0.75 * (maxSide / Math.max(place.side, 1)), 3),
         );
       }
