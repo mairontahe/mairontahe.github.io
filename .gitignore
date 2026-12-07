@@ -1,0 +1,33 @@
+# Node dependencies and Vite build output
+node_modules/
+/dist/
+
+# npm debug logs
+npm-debug.log*
+
+# Environment files
+.env
+.env.*
+
+# Playwright output
+/playwright-report/
+/test-results/
+
+# Editor workspace settings
+.cursor/
+
+# Local agent instructions
+AGENTS.md
+agents.md
+CLAUDE.md
+GEMINI.md
+/docs/
+
+# Local credentials and agent state
+.claude/settings.local.json
+.codex/
+.agents/
+*.pem
+*.key
+*.log
+/coverage/
