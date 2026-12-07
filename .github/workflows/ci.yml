@@ -1,8 +1,9 @@
 name: CI
 
 # Every push to main and every pull request runs the checks and builds the site.
-# Deploying to https://mairontahe.github.io/ is manual: open Actions → CI → "Run workflow"
-# on main. That run repeats every check and the build; it publishes to Pages only if all pass.
+# Deploying to https://mairontahe.github.io/ is manual: on main, once every check passes, the
+# deploy job waits for approval (the github-pages environment requires a reviewer). Open the
+# run and choose "Review deployments" → Approve. "Run workflow" on main does the same.
 
 on:
   push:
@@ -171,7 +172,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: [lint, typecheck, unit, build, container]
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
