@@ -2,32 +2,17 @@
 node_modules/
 /dist/
 
-# npm debug logs
-npm-debug.log*
-
-# Environment files
-.env
-.env.*
-
 # Playwright output
-/playwright-report/
 /test-results/
 
-# Editor workspace settings
-.cursor/
-
-# Local agent instructions
+# Local agent and LLM instructions, docs and state (kept out of the repository)
 AGENTS.md
-agents.md
 CLAUDE.md
-GEMINI.md
 /docs/
+.claude/
 
-# Local credentials and agent state
-.claude/settings.local.json
-.codex/
-.agents/
-*.pem
+# Local secrets (safety net: never commit them, even before any exist)
+.env
+.env.*
 *.key
-*.log
-/coverage/
+*.pem
