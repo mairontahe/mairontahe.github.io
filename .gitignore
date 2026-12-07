@@ -2,9 +2,6 @@
 node_modules/
 /dist/
 
-# Playwright output
-/test-results/
-
 # Local agent and LLM instructions, docs and state (kept out of the repository)
 AGENTS.md
 CLAUDE.md

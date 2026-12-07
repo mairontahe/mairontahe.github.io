@@ -14,8 +14,9 @@
 		Referrer-Policy strict-origin-when-cross-origin
 		X-Frame-Options DENY
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-		# Inline styles carry per-element animation values; everything else is same-origin.
-		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		# Inline styles carry per-element animation values. Everything else is same-origin,
+		# except Hotjar (Contentsquare and Hotjar hosts), which records visits and shows surveys.
+		Content-Security-Policy "default-src 'self'; img-src 'self' data: https://*.hotjar.com https://*.contentsquare.net; style-src 'self' 'unsafe-inline' https://*.hotjar.com; font-src 'self' https://*.hotjar.com; script-src 'self' https://*.hotjar.com https://*.contentsquare.net; connect-src 'self' https://*.hotjar.com https://*.hotjar.io wss://*.hotjar.com https://*.contentsquare.net https://*.contentsquare.com; frame-src https://*.hotjar.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 	}
 
 	respond /healthz 200

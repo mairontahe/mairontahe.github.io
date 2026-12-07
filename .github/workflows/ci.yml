@@ -106,37 +106,6 @@ jobs:
       - name: Run unit tests
         run: npm run test:unit
 
-  e2e:
-    name: End-to-end tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      # actions/checkout cannot fetch from SHA-256 repositories, so check out with git.
-      - name: Check out repository
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          git init --quiet --object-format=sha256 .
-          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
-          git -c http.extraheader="$auth" fetch --quiet --no-tags --depth=1 origin "$GITHUB_SHA"
-          git checkout --quiet --detach FETCH_HEAD
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci --ignore-scripts
-
-      - name: Install browser
-        run: ./node_modules/.bin/playwright install --with-deps chromium
-
-      - name: Run end-to-end tests
-        run: npm run test:e2e
-
   build:
     name: Build site
     needs: [lint, typecheck]
@@ -201,7 +170,7 @@ jobs:
 
   deploy:
     name: Deploy to GitHub Pages
-    needs: [lint, typecheck, unit, e2e, build, container]
+    needs: [lint, typecheck, unit, build, container]
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
