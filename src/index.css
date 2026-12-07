@@ -62,6 +62,10 @@
   --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --section-space: clamp(6rem, 14vw, 12rem);
+  /* Display name stacked on two lines: indents TÄHE so its H stands under the N of MAIRON.
+     Measured in the display font at weight 500 and -0.02em letter spacing; em-based, so it
+     holds at every size. Change it with those settings. */
+  --name-indent: 2.094em;
   --header-height: 4.5rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);

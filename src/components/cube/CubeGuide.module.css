@@ -7,11 +7,12 @@
 
 .frame {
   /* Near-black block: faces shade from black on the side away from the light to a dark charcoal
-     facing it, so the three sides stay distinct; dark edges keep the cubes from glowing. */
+     facing it, so the three sides stay distinct; dark edges keep the cubes from glowing, and at
+     half opacity they separate the cubes without etching hard lines. */
   --cube-shadow: black;
   --cube-lit: #6f757c;
   --cube-accent: #4824ff;
-  --cube-edge: black;
+  --cube-edge: rgb(0 0 0 / 50%);
   /* Rides the page's own scrolling; the cube's position is kept in page coordinates. */
   position: absolute;
   z-index: 5;

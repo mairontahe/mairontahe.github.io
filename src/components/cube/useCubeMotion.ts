@@ -1,7 +1,7 @@
 import { useEffect, type RefObject } from 'react';
 import { usePrefersReducedMotion } from '../../lib/motion/usePrefersReducedMotion';
 import { approach, fitSquare, pickAnchor, type Anchor } from '../../lib/placement/placement';
-import { drawCubes, readCubePalette } from '../../lib/voxels/draw';
+import { canvasPixels, drawCubes, readCubePalette } from '../../lib/voxels/draw';
 import { multiply, rotationX, rotationY, turnBy } from '../../lib/voxels/rotation';
 import { pageBlock, pageDensity } from './cubeShape';
 
@@ -66,12 +66,9 @@ export function useCubeMotion(
     let request = 0;
     let last = 0;
 
-    const sizeBuffer = () => {
+    // Media queries may change the colours.
+    const readPalette = () => {
       palette = readCubePalette(canvas);
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(maxSide * ratio);
-      canvas.height = Math.round(maxSide * ratio);
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
     };
 
     const tick = (now: number) => {
@@ -145,6 +142,14 @@ export function useCubeMotion(
         place.top - scroll < window.innerHeight &&
         place.top - scroll + place.side > 0;
       if (visible) {
+        // The buffer matches the shown size at the screen's density, so the browser never
+        // scales the drawing; it is drawn in a `maxSide` square scaled to fit the buffer.
+        const pixels = canvasPixels(place.side, window.devicePixelRatio || 1);
+        if (canvas.width !== pixels) {
+          canvas.width = pixels;
+          canvas.height = pixels;
+        }
+        context.setTransform(pixels / maxSide, 0, 0, pixels / maxSide, 0, 0);
         drawCubes(
           context,
           faces,
@@ -164,14 +169,13 @@ export function useCubeMotion(
       pointer.tilt = (event.clientY / window.innerHeight - 0.5) * 2 * pointerReach.tilt;
     };
 
-    sizeBuffer();
-    window.addEventListener('resize', sizeBuffer);
+    window.addEventListener('resize', readPalette);
     if (!reducedMotion) window.addEventListener('pointermove', follow, { passive: true });
     request = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(request);
-      window.removeEventListener('resize', sizeBuffer);
+      window.removeEventListener('resize', readPalette);
       window.removeEventListener('pointermove', follow);
     };
   }, [canvasRef, controlRef, frameRef, reducedMotion]);

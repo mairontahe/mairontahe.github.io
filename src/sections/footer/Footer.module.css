@@ -61,21 +61,20 @@
   /* Sized by width as before, capped only when the window is too short to fit the footer. */
   --name-size: max(3rem, min(clamp(4.5rem, 19vw, 20rem), calc(52svh - 13rem)));
   display: grid;
-  /* Narrows with a capped name, so the surname keeps its overlap with the first name. */
-  width: min(100%, calc(var(--name-size) * 5.65));
   /* Takes the spare height, so the name and closing line sit at the bottom. */
   margin-top: auto;
   padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
   font-size: var(--name-size);
   font-weight: 500;
   letter-spacing: -0.02em;
-  /* Room for the umlaut, which sits under the N of the first name. */
+  /* Room for the umlaut, which sits under the O and N of the first name. */
   line-height: 1.06;
   text-transform: uppercase;
 }
 
+/* Indents the surname so the H of TÄHE stands under the N of MAIRON. */
 .name span:last-child {
-  justify-self: end;
+  margin-left: var(--name-indent);
 }
 
 .social {

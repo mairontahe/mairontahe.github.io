@@ -46,6 +46,11 @@
   display: block;
 }
 
+/* Indents the surname so the H of TÄHE stands under the N of MAIRON. */
+.line + .line {
+  margin-left: var(--name-indent);
+}
+
 /* Room above the letters for the umlaut, which the reveal mask would otherwise clip. */
 .mask {
   margin-top: -0.2em;
@@ -57,7 +62,7 @@
   align-content: center;
   font-size: clamp(4rem, 12.5vw, 12rem);
   font-weight: 500;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.02em;
   /* About 1, so the umlaut in the surname clears the line above. */
   line-height: 1;
   text-transform: uppercase;
@@ -191,12 +196,17 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .hero[data-expanded='true'] .line + .line {
+    margin-left: 0;
+  }
+
   .hero[data-expanded='true'] .name {
     display: flex;
     flex-wrap: wrap;
     gap: 0 0.25em;
-    /* "MAIRON TÄHE" is about 6.5 em wide: one line across the intro's width. Sized from the
-       container, not the viewport, so a scrollbar appearing cannot make it wrap and loop. */
-    font-size: min(calc(100cqi / 6.8), 16rem);
+    /* "MAIRON TÄHE" is about 6.8 em wide: one line across the intro's width, with a little
+       spare. Sized from the container, not the viewport, so a scrollbar appearing cannot make
+       it wrap and loop. */
+    font-size: min(calc(100cqi / 7), 16rem);
   }
 }

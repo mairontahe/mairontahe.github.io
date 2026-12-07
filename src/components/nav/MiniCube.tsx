@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { usePrefersReducedMotion } from '../../lib/motion/usePrefersReducedMotion';
 import { approach } from '../../lib/placement/placement';
-import { drawCubes, readCubePalette } from '../../lib/voxels/draw';
+import { drawCubes, maxPixelRatio, readCubePalette } from '../../lib/voxels/draw';
 import { rotationX, turnBy } from '../../lib/voxels/rotation';
 import { miniBlock } from '../cube/cubeShape';
 import styles from './MiniCube.module.css';
@@ -42,7 +42,7 @@ export function MiniCube({ spins }: MiniCubeProps) {
 
     const sizeBuffer = () => {
       palette = readCubePalette(canvas);
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const ratio = Math.min(window.devicePixelRatio || 1, maxPixelRatio);
       size = canvas.clientWidth;
       canvas.width = Math.round(size * ratio);
       canvas.height = Math.round(size * ratio);

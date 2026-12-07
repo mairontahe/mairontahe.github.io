@@ -51,6 +51,20 @@ function mix(from: Rgb, to: Rgb, amount: number, alpha = 1): string {
   return `rgb(${channel(0)} ${channel(1)} ${channel(2)} / ${alpha})`;
 }
 
+/** Highest pixel density a cube canvas is drawn at; phones go up to 3. */
+export const maxPixelRatio = 3;
+
+/**
+ * Side of a canvas buffer, in device pixels, for a cube shown `side` CSS pixels wide at
+ * `ratio` device pixels per CSS pixel. Matching the shown size keeps the browser from
+ * resampling the drawing, which roughens its thin edges. Rounded up to `step` so a cube that
+ * glides between sizes reallocates its buffer only now and then.
+ */
+export function canvasPixels(side: number, ratio: number, step = 16): number {
+  const density = Math.min(Math.max(ratio, 1), maxPixelRatio);
+  return Math.max(step, Math.ceil((Math.max(side, 0) * density) / step) * step);
+}
+
 /** Opacity of a glass face: enough to see the pane, little enough to see through it. */
 const glassAlpha = 0.16;
 
