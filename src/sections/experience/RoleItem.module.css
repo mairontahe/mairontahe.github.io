@@ -1,0 +1,320 @@
+.about {
+  max-width: 34rem;
+  color: var(--color-ink-soft);
+  transition: color 0.4s var(--ease-out);
+}
+
+.about + .about {
+  margin-top: 0.75rem;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  font-size: 1.25rem;
+  transition:
+    transform 0.5s var(--ease-out),
+    background 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+
+.arrow:focus-visible,
+.arrow:hover {
+  border-color: var(--color-signal);
+  background: var(--color-signal);
+  color: var(--color-ink);
+  transform: rotate(45deg);
+}
+
+.arrowSpace,
+.iconSpace {
+  width: 3rem;
+}
+
+.block {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.bullet {
+  flex: none;
+  width: 0.6rem;
+  margin-top: 0.45em;
+  color: var(--color-accent);
+}
+
+.company {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+}
+
+.credits {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--row-gap);
+  /* Lines up with the role title, past the number column. */
+  padding: 0 var(--gutter) clamp(2rem, 4vw, 3rem) calc(var(--gutter) + 3rem + var(--row-gap));
+}
+
+.highlight {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.highlights {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  font-size: 1.1rem;
+  transition:
+    background 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
+}
+
+.index {
+  align-self: start;
+  padding-top: 0.6rem;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  transition: color 0.4s var(--ease-out);
+}
+
+.main {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.meta {
+  color: var(--color-ink-soft);
+  transition: color 0.4s var(--ease-out);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease-out);
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0.6s;
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.role {
+  --row-gap: clamp(1rem, 2.5vw, 2.5rem);
+  position: relative;
+  isolation: isolate;
+  transition: color 0.4s var(--ease-out);
+}
+
+/* The dark fill covers the whole role, open details included. */
+.role::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--color-ink);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.role:has(:focus-visible) .about,
+.role:has(:focus-visible) .index,
+.role:has(:focus-visible) .meta,
+.role:has(:focus-visible) .summary,
+.role:has(:focus-visible) .term,
+.role:hover .about,
+.role:hover .index,
+.role:hover .meta,
+.role:hover .summary,
+.role:hover .term {
+  color: var(--color-paper-soft);
+}
+
+.role:has(:focus-visible) .bullet,
+.role:hover .bullet {
+  color: var(--color-signal);
+}
+
+.role:has(:focus-visible) .icon,
+.role:hover .icon {
+  border-color: var(--color-paper);
+  background: transparent;
+  color: var(--color-paper);
+}
+
+.role:has(:focus-visible) .tag,
+.role:hover .tag {
+  border-color: var(--color-line-inverse);
+  transition: border-color 0.4s var(--ease-out);
+}
+
+.role:has(:focus-visible) .title,
+.role:hover .title {
+  transform: translateX(1rem);
+}
+
+.role:has(:focus-visible),
+.role:hover {
+  --focus-color: var(--color-signal);
+  color: var(--color-paper);
+}
+
+.role:has(:focus-visible)::before,
+.role:hover::before {
+  transform: scaleY(1);
+  transform-origin: top;
+}
+
+.role[data-open='true'] .icon {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.role[data-open='true'] .panel {
+  grid-template-rows: 1fr;
+}
+
+.role[data-open='true'] .panelInner {
+  visibility: visible;
+}
+
+.role[data-open='true']:has(:focus-visible) .icon,
+.role[data-open='true']:hover .icon {
+  border-color: var(--color-paper);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--row-gap);
+  align-items: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter);
+}
+
+.summary {
+  max-width: 36rem;
+  color: var(--color-ink-soft);
+  font-size: 1rem;
+  transition: color 0.4s var(--ease-out);
+}
+
+.tag {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.term {
+  color: var(--color-ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.4s var(--ease-out);
+}
+
+.title {
+  font-size: clamp(1.9rem, 4.6vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.toggle {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) minmax(10rem, 13rem) 7rem auto;
+  gap: var(--row-gap);
+  align-items: center;
+  width: 100%;
+  color: inherit;
+  text-align: left;
+}
+
+button.toggle {
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .arrow,
+  .arrowSpace {
+    align-self: start;
+    width: 2.5rem;
+  }
+
+  .credits,
+  .main {
+    grid-column: 2 / -1;
+  }
+
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: calc(var(--gutter) + 2rem + var(--row-gap));
+  }
+
+  /* Beside the dates, so the title keeps the full width. */
+  .icon,
+  .iconSpace {
+    grid-column: 3;
+    grid-row: 3;
+    width: 2.5rem;
+  }
+
+  .period {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .toggle {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+  }
+}

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from '../../components/icons/Icons';
 import { Reveal } from '../../components/reveal/Reveal';
+import { SectionHeading } from '../../components/section-heading/SectionHeading';
 import { SectionLabel } from '../../components/section-label/SectionLabel';
 import { site } from '../../content/site';
 import styles from './Certificates.module.css';
@@ -9,9 +10,11 @@ export function Certificates() {
   return (
     <section className={styles.certificates} id="certificates" aria-labelledby="certificates-title">
       <SectionLabel index={4} label="Certificates" />
-      <h2 className="visually-hidden" id="certificates-title">
-        Certificates
-      </h2>
+      <SectionHeading
+        id="certificates-title"
+        title="Certificates"
+        count={site.certificates.length}
+      />
       <ol className={styles.list}>
         {site.certificates.map((certificate, index) => (
           <Reveal as="li" className={styles.row} key={certificate.title} delay={index * 0.08}>

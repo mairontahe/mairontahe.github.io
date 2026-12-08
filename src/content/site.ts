@@ -21,6 +21,17 @@ export type Role = {
   duration: string;
   location?: string;
   summary?: string;
+  /** Shown when the role's row is opened. Search for "Placeholder" to find text still to write. */
+  details?: RoleDetails;
+};
+
+export type RoleDetails = {
+  /** Paragraphs about the team, product and responsibilities. */
+  about: string[];
+  /** Short skill names, shown as tags. */
+  competencies: string[];
+  /** Notable results or projects, one sentence each. */
+  highlights: string[];
 };
 
 export type Certificate = {
@@ -119,6 +130,31 @@ export const site: SiteContent = {
       duration: '1 yr 10 mos',
       location: 'Tartu, Estonia (Remote)',
       summary: 'Product development, context engineering, database schema design and CI/CD.',
+      details: {
+        about: [
+          'Built and maintained microfrontends embedded in e\u2011commerce websites, helping shoppers find the products they are looking for.',
+          'Extracted services from a monolithic architecture into standalone systems, so each one carries only the dependencies it needs.',
+          'Refactored CI settings, so that each microfrontend could be deployed independently.',
+          'Supported the back-end team with database schema changes and migrations. Worked with Product, Design and the machine learning team to build visual proofs of concept for experiments that could become products for our customers.',
+        ],
+        competencies: [
+          'Product development',
+          'Context engineering (LLM)',
+          'Database schema design',
+          'On-call',
+          'Typescript',
+          'React',
+          'Figma',
+          'PostgreSQL',
+          'GraphQL',
+          'CI/CD',
+        ],
+        highlights: [
+          'Owned and maintained three customer-facing products, at times as the sole contributor.',
+          "Refactored the microfrontends' configuration into modular settings, making it easy to match each product to a customer's website.",
+          'Moved the entire front-end stack to ArgoCD for better control over deployments.',
+        ],
+      },
     },
     {
       title: 'Frontend Developer',
@@ -127,7 +163,30 @@ export const site: SiteContent = {
       period: '2021 – 2023',
       duration: '2 yrs',
       location: 'Tartu, Estonia',
-      summary: 'Product development in the Data Annotation and Verification Tools team.',
+      summary: 'Product development in the Data Annotation and Verification Tools teams.',
+      details: {
+        about: [
+          'As part of the Data Annotation team, developed and maintained the annotation tool that powered iterative machine learning model training.',
+          'With the Verification Tools team, built and maintained internal tools supporting identity verification (IDV) processes.',
+          'Occasionally worked on data migrations and database schema design.',
+        ],
+        competencies: [
+          'Product development',
+          'DB schemas & migrations',
+          'On-call',
+          'TypeScript',
+          'React',
+          'Figma',
+          'PostgreSQL',
+          'GraphQL',
+          'Python',
+          'CI/CD'
+        ],
+        highlights: [
+          'One of the founding developers of the in-house annotation tool, chosen over open-source alternatives.',
+          "Designed and implemented the annotation tool's database architecture, beyond my front-end role.",
+        ],
+      },
     },
     {
       title: 'Data Annotation Specialist',
@@ -136,7 +195,27 @@ export const site: SiteContent = {
       period: '2019 – 2021',
       duration: '2 yrs',
       location: 'Tallinn, Estonia',
-      summary: 'Annotation dataset management, data analysis and optimizing ML training processes.',
+      summary: 'Data annotation for classification and extraction models.',
+      details: {
+        about: [
+          'Annotated, managed and analyzed data in an iterative machine learning model training cycle, supporting the data scientists.',
+        ],
+        competencies: [
+          'Data Annotation',
+          'Data Analysis',
+          'Data Compliance',
+          'MLOPS',
+          'Python',
+          'SQL',
+          'Jupyter notebook',
+          'Looker / Redash',
+        ],
+        highlights: [
+          'Helped form the Data Operations team to further streamline machine learning processes.',
+          'Built legally compliant processes around data management.',
+          'Grew into the Frontend Developer role, supporting the same teams as an individual contributor.',
+        ],
+      },
     },
     {
       title: 'Verification Specialist',
@@ -145,12 +224,20 @@ export const site: SiteContent = {
       period: '2019',
       duration: '8 mos',
       location: 'Tallinn, Estonia',
+      details: {
+        about: ["Verified customers' identities following the company's internal guidelines."],
+        competencies: ['Identity Verification'],
+        highlights: ['Supported machine learning teams with data annotation projects.'],
+      },
     },
   ],
   capabilities: ['Front-end', 'Back-end & DevOps', 'Machine learning'],
   focus: {
     main: { label: 'Main focus', areas: ['Front-end', 'Back-end'] },
-    familiar: { label: 'Also familiar with', areas: ['DevOps', 'Machine learning'] },
+    familiar: {
+      label: 'Also familiar with',
+      areas: ['DevOps', 'Machine learning'],
+    },
   },
   skills: [
     'React',
@@ -170,11 +257,12 @@ export const site: SiteContent = {
     heading: "Let's build something worth remembering.",
     action: 'Connect on LinkedIn',
     url: linkedIn,
-    email: 'myrone@murena.io',
+    email: 'mairon@murena.io',
   },
   certificates: [
     {
       title: 'React in-depth: course for experienced JavaScript users',
+      issuer: 'Aurora Development OÜ',
       period: 'Sep 2026 – Nov 2026',
     },
     {

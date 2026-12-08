@@ -9,7 +9,10 @@ import styles from './About.module.css';
 /** Short introduction beside a portrait card. */
 export function About() {
   // In the one-column layout the portrait lags the scroll a little (see About.module.css).
-  const photoRef = useParallax<HTMLImageElement>({ factor: 0.12, media: '(max-width: 860px)' });
+  const photoRef = useParallax<HTMLImageElement>({
+    factor: 0.12,
+    media: '(max-width: 860px)',
+  });
   const initials = `${site.name.first[0] ?? ''}${site.name.last[0] ?? ''}`;
   return (
     <section className={styles.about} id="about" aria-labelledby="about-title">

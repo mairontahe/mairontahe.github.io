@@ -61,6 +61,8 @@
   /* Sized by width as before, capped only when the window is too short to fit the footer. */
   --name-size: max(3rem, min(clamp(4.5rem, 19vw, 20rem), calc(52svh - 13rem)));
   display: grid;
+  /* On the right; the column is as wide as the longer line, so the two-line shape stays. */
+  justify-content: end;
   /* Takes the spare height, so the name and closing line sit at the bottom. */
   margin-top: auto;
   padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
@@ -89,4 +91,13 @@
   align-self: start;
   gap: 0.5rem;
   white-space: nowrap;
+}
+
+@media (min-width: 861px) {
+  /* Half a letter (letters average about 0.67em) in from the right edge, but never past the left
+     edge: the name is about 4.65em wide (display font, weight 500, -0.02em tracking), so the
+     shift is capped by what is left of the row. Re-measure if the font or tracking change. */
+  .name {
+    margin-right: max(0px, min(0.33em, 100% - 4.65em));
+  }
 }

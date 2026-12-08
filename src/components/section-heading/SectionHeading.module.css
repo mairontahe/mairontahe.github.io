@@ -1,0 +1,31 @@
+.count {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 2vw, 1.5rem);
+}
+
+.heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.heading[data-inverse='true'] {
+  color: var(--color-paper);
+}
+
+.heading[data-inverse='true'] .count {
+  color: var(--color-signal);
+}
+
+.title {
+  /* Never squeezed by a cube spot beside it; the spot gives way instead. */
+  flex: none;
+  /* The reveal mask clips at the box edge, and the tight tracking pulls that edge into the last
+     letter; this gives the letter its width back. */
+  padding-right: 0.02em;
+  font-size: clamp(2rem, 10vw, 8rem);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}

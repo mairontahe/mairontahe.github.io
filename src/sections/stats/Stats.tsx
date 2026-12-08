@@ -1,3 +1,4 @@
+import { SectionHeading } from '../../components/section-heading/SectionHeading';
 import { SectionLabel } from '../../components/section-label/SectionLabel';
 import { site, type Stat } from '../../content/site';
 import { useCountUp } from '../../lib/motion/useCountUp';
@@ -27,9 +28,7 @@ export function Stats() {
   return (
     <section className={styles.stats} id="stats" aria-labelledby="stats-title">
       <SectionLabel index={2} label="Stats" inverse />
-      <h2 className="visually-hidden" id="stats-title">
-        In numbers
-      </h2>
+      <SectionHeading id="stats-title" title="Stats" inverse />
       <ul className={styles.list} ref={ref} data-visible={inView}>
         {site.stats.map((stat) => (
           <StatItem key={stat.label} stat={stat} start={inView} />
