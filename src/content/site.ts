@@ -180,7 +180,7 @@ export const site: SiteContent = {
           'PostgreSQL',
           'GraphQL',
           'Python',
-          'CI/CD'
+          'CI/CD',
         ],
         highlights: [
           'One of the founding developers of the in-house annotation tool, chosen over open-source alternatives.',
