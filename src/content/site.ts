@@ -247,7 +247,6 @@ export const site: SiteContent = {
     'PostgreSQL',
     'Python',
     'CI/CD',
-    'Monitoring / On-call',
     'Docker',
     'MLOps',
     'Agentic workflows',
