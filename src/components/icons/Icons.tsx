@@ -36,6 +36,15 @@ export function Mail(props: IconProps) {
   );
 }
 
+/** An arrow dropping into a tray, for file downloads. */
+export function Download(props: IconProps) {
+  return (
+    <svg {...iconProps(props)}>
+      <path d="M12 4v11M7 10l5 5 5-5M4 20h16" />
+    </svg>
+  );
+}
+
 export function ArrowDown(props: IconProps) {
   return (
     <svg {...iconProps(props)}>

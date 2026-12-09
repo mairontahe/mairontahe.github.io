@@ -73,7 +73,14 @@ export type SiteContent = {
   certificates: Certificate[];
   /** Tools and techniques, shown in the Experience ribbon. */
   skills: string[];
-  contact: { heading: string; action: string; url: string; email: string };
+  contact: {
+    heading: string;
+    action: string;
+    url: string;
+    email: string;
+    /** A resume PDF in `public/`, linked under the email. Omit to hide the link. */
+    resume?: { label: string; url: string };
+  };
   socials: { label: string; url: string }[];
 };
 
@@ -108,11 +115,10 @@ export const site: SiteContent = {
     },
   ],
   bio: {
-    lead: "I'm a software engineer from Tartu, with past experience in Product & Machine Learning teams.",
+    lead: "I'm a software engineer from Tartu with four years of front-end experience in Product and Machine Learning teams.",
     body: [
-      "Over the past four years I've helped build and improve various products, developing front-end solutions while contributing to broader system design, occasionally including context engineering. ",
-      "Most recently I've worked in the Identity Verification and E\u2011commerce space, with personal algotrading project currently in progress.",
-      'Earlier experience includes ML training cycles, data analytics, annotation workflow development and establishing a team focused on streamlining machine learning processes. I have also spent considerable time on back-end and DevOps work: designing database schemas, APIs, CI/CD and monitoring.',
+      'I have owned and maintained three customer-facing products, at times as the sole contributor, and was one of the founding developers of an in-house annotation tool that powered machine learning model training. The work spans microfrontends embedded in e\u2011commerce websites, internal identity verification tools and broader system design, most often in React and TypeScript, with LLM context engineering in recent projects.',
+      "I've also spent considerable time on back-end and DevOps work: database schemas, APIs, CI/CD and monitoring. Earlier I worked on ML training cycles, data analytics and annotation workflows, and helped set up a team to streamline machine learning processes.",
       'My goal is to deliver high-quality software, drawing on both front-end and back-end development and a strong foundation in machine learning.',
     ],
   },
@@ -257,6 +263,8 @@ export const site: SiteContent = {
     action: 'Connect on LinkedIn',
     url: linkedIn,
     email: 'mairon@murena.io',
+    // Add public/resume.pdf, then uncomment to show the "Download resume" link.
+    // resume: { label: 'Download resume', url: '/resume.pdf' },
   },
   certificates: [
     {

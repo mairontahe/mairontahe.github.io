@@ -1,7 +1,7 @@
 import { CubeAnchor } from '../../components/cube/CubeAnchor';
 import { Wave } from '../../components/decor/Decor';
 import { CopyText } from '../../components/copy/CopyText';
-import { ArrowUpRight, Mail } from '../../components/icons/Icons';
+import { ArrowUpRight, Download, Mail } from '../../components/icons/Icons';
 import { Reveal } from '../../components/reveal/Reveal';
 import { SectionLabel } from '../../components/section-label/SectionLabel';
 import { site } from '../../content/site';
@@ -33,6 +33,12 @@ export function Contact() {
               </span>
             </a>
           </span>
+          {contact.resume && (
+            <a className={styles.resume} href={contact.resume.url} download>
+              <span>{contact.resume.label}</span>
+              <Download />
+            </a>
+          )}
         </span>
         <CubeAnchor className={styles.slot} name="contact" />
       </Reveal>
