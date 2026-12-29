@@ -1,26 +1,8 @@
 import react from '@vitejs/plugin-react';
-import { defineConfig, type Plugin } from 'vite-plus';
-
-// Hotjar (Contentsquare tag). Added to production builds only, so local development is not
-// recorded. The container's Content Security Policy in config/container/Caddyfile allows it.
-const hotjarTagId = 'dd814810dcfc1';
-
-function hotjar(): Plugin {
-  return {
-    name: 'hotjar',
-    apply: 'build',
-    transformIndexHtml: () => [
-      {
-        tag: 'script',
-        attrs: { async: true, src: `https://t.contentsquare.net/uxa/${hotjarTagId}.js` },
-        injectTo: 'head',
-      },
-    ],
-  };
-}
+import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
-  plugins: [react(), hotjar()],
+  plugins: [react()],
   test: {
     include: ['src/**/*.unit.spec.ts'],
     environment: 'node',
