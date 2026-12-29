@@ -107,24 +107,24 @@ export const site: SiteContent = {
     {
       title: 'Front End Engineer',
       summary:
-        'Five years of building and improving products with React and TypeScript, from early prototypes to features customers use every day.',
+        'Over five years of building and improving products with React and TypeScript, from early prototypes to features customers use every day.',
     },
     {
       title: 'Data Operations',
       summary:
-        'Data annotation and analytics for iterative ML model training; helping establish a dedicated data team to further improve workflows.',
+        'Data annotation and analytics with a dedicated tool for iterative ML model training; helping establish a dedicated data team to further improve workflows.',
     },
   ],
   bio: {
     lead: "I'm a software engineer from Tartu\nwith four years of engineering experience\nin Product and Machine Learning teams.",
     body: [
-      'I have owned and maintained three customer-facing products, at times as the sole contributor, and was one of the founding developers of an in-house annotation tool that powered machine learning model training. The work spans microfrontends embedded in e\u2011commerce websites, internal identity verification tools and broader system design, most often in React and TypeScript, with LLM context engineering in recent projects.',
+      'I have owned and maintained customer-facing products, at times as the sole contributor, and was one of the founding developers of an in-house annotation tool that powered machine learning model training. The work spans microfront-ends embedded in e\u2011commerce websites, internal identity verification tools and broader system design, most often in React and TypeScript, with LLM context engineering in recent projects.',
       "I've also spent considerable time on back-end and DevOps work: database schemas, APIs, CI/CD and monitoring. Earlier I worked on ML training cycles, data analytics and annotation workflows, and helped set up a team to streamline machine learning processes.",
       'My goal is to deliver high-quality software, drawing on both front-end and back-end development and a strong foundation in machine learning.',
     ],
   },
   stats: [
-    { value: 4, suffix: '+', label: 'Years building software' },
+    { value: 5, suffix: '+', label: 'Years building software' },
     { value: 6, suffix: '+', label: 'Years in Product and Engineering teams' },
     { value: 4, suffix: '', label: 'Roles at Miros and Veriff' },
   ],
@@ -142,7 +142,7 @@ export const site: SiteContent = {
           'Built and maintained microfrontends embedded in e\u2011commerce websites, helping shoppers find the products they are looking for.',
           'Held full ownership of the front end for over a year, from customer integrations to production releases. Helped reduce our side of customer integration from several days to a few hours, partly by making product configuration modular.',
           'Moved the front end to ArgoCD as part of a company-wide migration, with automatic staging releases and on-demand production releases.',
-          'Supported the back-end team with database schema changes and migrations. Worked with Product, Design and the machine learning team to build visual proofs of concept for experiments that could become products for our customers.',
+          'Supported the back-end team with database schema changes and migrations. Worked with Product, Design and the machine learning team to build visual proofs of concept for experiments that became products for our customers.',
         ],
         competencies: [
           'Product development',
@@ -155,6 +155,7 @@ export const site: SiteContent = {
           'GraphQL',
           'CI/CD',
           'Monitoring',
+          'On-call'
         ],
         highlights: [
           'Contributed to product discovery features that delivered 4.8x higher conversion, a 31% GMV uplift and 30% more repeat customers across different retailers.',
@@ -172,7 +173,9 @@ export const site: SiteContent = {
       summary: 'Product development in the Data Annotation and Verification Tools teams.',
       details: {
         about: [
-          'Built and maintained three kinds of internal tools: a training-data platform, a document database, and identity verification and back-office apps.',
+          'Built and maintained internal tools: annotation tool, document database, Identity Verification apps etc.',
+          'Contributed to state-of-the-art ML models: Performed analysis on datasets, wrote documentation around processes improved database structure for annotations. As a result, models got more accurate, data fetching got faster & hardware requirements were lowered.',
+          'Supported Operations teams by developing Identity Verification applications suitable for their needs.'
         ],
         competencies: [
           'Product development',
@@ -185,10 +188,11 @@ export const site: SiteContent = {
           'Python',
           'CI/CD',
           'Monitoring',
+          'On-call'
         ],
         highlights: [
-          'Took the training-data platform from proof of concept to a production tool, first as its main developer and then with a dedicated team.',
-          'Designed its database so that annotations could be queried directly and compared with earlier versions, replacing large file exports.',
+          'Took the annotation tool from proof of concept to a production tool, first as its main developer and then with a dedicated team. This tool helped the ML & associated teams to save time, increase accuracy in datasets, trimmed payloads for ML & simplified processes.',
+          'Designed its database so that annotations could be queried from properly indexed tables and deprecated earlier versions, replacing large file exports. This led to faster processing times, cleaner datasets & streamlined operations.',
         ],
       },
     },
@@ -203,7 +207,7 @@ export const site: SiteContent = {
       details: {
         about: [
           'Annotated and analysed data for document classification, data extraction and segmentation models, including contributing to document coverage that now spans 12,500+ document types.',
-          'Helped set up GDPR-compliant processes for storing, retaining and remotely accessing sensitive training data.',
+          'Helped set up data-compliant processes for storing, retaining and remotely accessing sensitive training data.',
         ],
         competencies: [
           'Data Annotation',
@@ -216,8 +220,8 @@ export const site: SiteContent = {
           'Looker / Redash',
         ],
         highlights: [
-          'Helped hire, train and organise a new Data Operations team, writing documentation and teaching topics such as databases.',
-          'Started developing internal tools alongside annotation work, which led to a full-time engineering role.',
+          'Helped hire, train and organise a new Data Operations team, writing documentation and teaching topics such as databases, annotations, Identity Verification & Fraud detection.',
+          'Became sole developer of internal annotation tools, alongside daily work, which led to a full-time engineering role.',
         ],
       },
     },
