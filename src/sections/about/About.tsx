@@ -3,6 +3,7 @@ import { Diamond } from '../../components/decor/Decor';
 import { Reveal } from '../../components/reveal/Reveal';
 import { SectionLabel } from '../../components/section-label/SectionLabel';
 import { site } from '../../content/site';
+import { splitEmphasis } from '../../lib/emphasis/emphasis';
 import { useParallax } from '../../lib/parallax/useParallax';
 import styles from './About.module.css';
 
@@ -28,7 +29,17 @@ export function About() {
           <div className={styles.bodyRow}>
             <Reveal className={styles.body} delay={0.1}>
               {site.bio.body.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+                <p key={paragraph}>
+                  {splitEmphasis(paragraph).map((part) =>
+                    part.emphasised ? (
+                      <strong key={part.text} className={styles.emphasis}>
+                        {part.text}
+                      </strong>
+                    ) : (
+                      part.text
+                    ),
+                  )}
+                </p>
               ))}
             </Reveal>
             <CubeAnchor className={styles.slot} name="about" />
@@ -63,7 +74,6 @@ export function About() {
               {initials}
             </div>
           )}
-          <Diamond className={styles.mark} />
           <figcaption className={styles.caption}>
             <span>
               {site.name.first} {site.name.last}
