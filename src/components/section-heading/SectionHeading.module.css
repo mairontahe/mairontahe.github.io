@@ -1,14 +1,15 @@
 .count {
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: clamp(1rem, 2vw, 1.5rem);
+  /* The 5vw limit only applies when browser text is enlarged on a phone. */
+  font-size: min(clamp(1rem, 2vw, 1.5rem), 5vw);
 }
 
 .heading {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  gap: 16px;
+  margin-bottom: clamp(40px, 5vw, 64px);
 }
 
 .heading[data-inverse='true'] {
@@ -25,7 +26,9 @@
   /* The reveal mask clips at the box edge, and the tight tracking pulls that edge into the last
      letter; this gives the letter its width back. */
   padding-right: 0.02em;
-  font-size: clamp(2rem, 10vw, 8rem);
+  /* The second value keeps the longest title, "Certificates" (6.9em), and its count (12vw) on
+     screen when browser text is enlarged; at normal text size the first one applies. */
+  font-size: min(clamp(2rem, 10vw, 8rem), calc((100vw - 2 * var(--gutter) - 16px - 12vw) / 6.9));
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }

@@ -1,14 +1,13 @@
 .certificates {
   padding: var(--section-space) var(--gutter) 0;
-  /* Section links land just above the label, not at the top of the large spacing. */
-  scroll-margin-top: calc(2rem - var(--section-space));
+  scroll-margin-top: var(--section-landing);
 }
 
 .details {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1.25rem;
+  gap: 8px 20px;
   color: var(--color-ink-soft);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -18,14 +17,14 @@
 
 .index {
   align-self: start;
-  padding-top: 0.5rem;
+  padding-top: 8px;
   color: var(--color-accent);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
 }
 
 .issuer {
-  padding: 0.2rem 0.6rem;
+  padding: 3.2px 9.6px;
   border: 1px solid currentColor;
   border-radius: var(--radius);
   color: var(--color-ink);
@@ -37,15 +36,15 @@
 
 .main {
   display: grid;
-  gap: 1rem;
+  gap: 16px;
 }
 
 .row {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) auto;
-  gap: clamp(1rem, 2.5vw, 2.5rem);
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: clamp(16px, 2.5vw, 40px);
   align-items: center;
-  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  padding-block: clamp(24px, 3vw, 40px);
   border-bottom: 1px solid var(--color-line);
 }
 
@@ -64,8 +63,8 @@
 .verify {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.75rem 1.1rem;
+  gap: 9.6px;
+  padding: 12px 17.6px;
   border: 1px solid currentColor;
   border-radius: var(--radius);
   font-family: var(--font-mono);
@@ -78,7 +77,7 @@
 }
 
 .verify svg {
-  width: 0.9rem;
+  width: 14.4px;
   transition: transform 0.4s var(--ease-out);
 }
 
@@ -95,7 +94,7 @@
 
 @media (max-width: 720px) {
   .row {
-    grid-template-columns: 2rem minmax(0, 1fr);
+    grid-template-columns: 32px minmax(0, 1fr);
   }
 
   .verify {

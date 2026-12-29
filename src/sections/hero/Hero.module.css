@@ -1,6 +1,6 @@
 .anchor {
   align-self: stretch;
-  min-height: 10rem;
+  min-height: 160px;
 }
 
 .footer {
@@ -13,10 +13,10 @@
   isolation: isolate;
   display: grid;
   grid-template-rows: 1fr auto auto;
-  gap: 2rem;
+  gap: 32px;
   min-height: 100svh;
   overflow: hidden;
-  padding: calc(var(--header-height) + 1.5rem) var(--gutter) var(--gutter);
+  padding: calc(var(--header-height) + 24px) var(--gutter) var(--gutter);
 }
 
 .icon {
@@ -24,7 +24,7 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: clamp(2.5rem, 3.6vw, 3.25rem);
+  width: clamp(40px, 3.6vw, 52px);
   aspect-ratio: 1;
   border: 1px solid currentColor;
   border-radius: var(--radius);
@@ -38,7 +38,7 @@
   container-type: inline-size;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 4rem);
+  gap: clamp(24px, 4vw, 64px);
   align-items: stretch;
 }
 
@@ -60,7 +60,7 @@
 .name {
   display: grid;
   align-content: center;
-  font-size: clamp(4rem, 12.5vw, 12rem);
+  font-size: min(clamp(4rem, 12.5vw, 12rem), var(--name-fit));
   font-weight: 500;
   letter-spacing: -0.02em;
   /* About 1, so the umlaut in the surname clears the line above. */
@@ -107,7 +107,7 @@
 .scrollCue {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 12px;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   letter-spacing: 0.06em;
@@ -121,17 +121,17 @@
 /* Beside the title, a fair distance from it; the +/- stays at the far right. */
 .slot {
   /* May shrink on narrow phones; the cube skips spots below its minimum size. */
-  flex: 0 1 clamp(5rem, 7vw, 7rem);
+  flex: 0 1 clamp(80px, 7vw, 112px);
   min-width: 0;
   align-self: stretch;
-  min-height: 6rem;
+  min-height: 96px;
   margin-right: auto;
-  margin-left: clamp(1.5rem, 4vw, 4rem);
+  margin-left: clamp(24px, 4vw, 64px);
 }
 
 .summary {
-  max-width: 38rem;
-  padding-bottom: clamp(1rem, 2vw, 1.75rem);
+  max-width: 608px;
+  padding-bottom: clamp(16px, 2vw, 28px);
   color: var(--color-ink-soft);
   font-size: clamp(1rem, 1.5vw, 1.25rem);
 }
@@ -151,20 +151,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 24px;
   width: 100%;
-  padding-block: clamp(0.5rem, 1.5vw, 1rem);
+  padding-block: clamp(8px, 1.5vw, 16px);
 }
 
 @keyframes bob {
   50% {
-    transform: translateY(0.3rem);
+    transform: translateY(4.8px);
   }
 }
 
 @media (max-width: 720px) {
   .anchor {
-    min-height: 8rem;
+    min-height: 128px;
   }
 
   .intro {
@@ -173,7 +173,7 @@
 
   /* Tighter gaps leave the cube enough room beside a long, wrapped title. */
   .slot {
-    margin-left: 0.75rem;
+    margin-left: 12px;
   }
 
   .title {
@@ -181,7 +181,7 @@
   }
 
   .toggle {
-    gap: 0.75rem;
+    gap: 12px;
   }
 }
 

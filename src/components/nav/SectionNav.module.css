@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 32px;
   height: var(--header-height);
   padding-inline: var(--gutter);
   color: var(--color-paper);
@@ -24,13 +24,13 @@
   position: relative;
   display: inline-flex;
   gap: 0.4em;
-  padding-block: 0.5rem;
+  padding-block: 8px;
 }
 
 .link::after {
   content: '';
   position: absolute;
-  inset: auto 0 0.2rem;
+  inset: auto 0 3.2px;
   height: 1px;
   background: currentColor;
   transform: scaleX(0);
@@ -46,7 +46,7 @@
 
 .list {
   display: flex;
-  gap: clamp(1rem, 2.5vw, 2.25rem);
+  gap: clamp(16px, 2.5vw, 36px);
   list-style: none;
 }
 
@@ -83,9 +83,9 @@
   }
 
   .link {
-    gap: 1rem;
+    gap: 16px;
     align-items: baseline;
-    padding-block: 0.4rem;
+    padding-block: 6.4px;
   }
 
   .link::after {
@@ -98,7 +98,7 @@
 
   .list {
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 8px;
   }
 
   .menuButton {
@@ -108,7 +108,7 @@
   .nav {
     position: fixed;
     inset: var(--header-height) 0 0;
-    padding: 2rem var(--gutter);
+    padding: 32px var(--gutter);
     background: var(--color-paper);
     font-family: var(--font-display);
     font-size: clamp(2rem, 10vw, 4rem);
@@ -116,7 +116,7 @@
     text-transform: uppercase;
     visibility: hidden;
     opacity: 0;
-    transform: translateY(-1rem);
+    transform: translateY(-16px);
     transition:
       opacity 0.4s var(--ease-out),
       transform 0.4s var(--ease-out),

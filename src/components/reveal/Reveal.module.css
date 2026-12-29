@@ -16,7 +16,7 @@
 
 .rise {
   opacity: 0;
-  transform: translateY(1.5rem);
+  transform: translateY(24px);
   transition:
     opacity 0.9s var(--ease-out) var(--reveal-delay),
     transform 0.9s var(--ease-out) var(--reveal-delay);

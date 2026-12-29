@@ -1,17 +1,17 @@
 .about {
-  max-width: 34rem;
+  max-width: 544px;
   color: var(--color-ink-soft);
   transition: color 0.4s var(--ease-out);
 }
 
 .about + .about {
-  margin-top: 0.75rem;
+  margin-top: 12px;
 }
 
 .arrow {
   display: grid;
   place-items: center;
-  width: 3rem;
+  width: 48px;
   aspect-ratio: 1;
   border: 1px solid currentColor;
   border-radius: var(--radius);
@@ -32,31 +32,31 @@
 
 .arrowSpace,
 .iconSpace {
-  width: 3rem;
+  width: 48px;
 }
 
 .block {
   display: grid;
   align-content: start;
-  gap: 0.75rem;
+  gap: 12px;
 }
 
 .bullet {
   flex: none;
-  width: 0.6rem;
+  width: 9.6px;
   margin-top: 0.45em;
   color: var(--color-accent);
 }
 
 .company {
-  padding: 0.2rem 0.6rem;
+  padding: 3.2px 9.6px;
   border: 1px solid currentColor;
   border-radius: var(--radius);
 }
 
 .credits {
   display: grid;
-  gap: 0.5rem;
+  gap: 8px;
   justify-items: start;
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -69,24 +69,24 @@
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--row-gap);
   /* Lines up with the role title, past the number column. */
-  padding: 0 var(--gutter) clamp(2rem, 4vw, 3rem) calc(var(--gutter) + 3rem + var(--row-gap));
+  padding: 0 var(--gutter) clamp(32px, 4vw, 48px) calc(var(--gutter) + 48px + var(--row-gap));
 }
 
 .highlight {
   display: flex;
-  gap: 0.75rem;
+  gap: 12px;
 }
 
 .highlights {
   display: grid;
-  gap: 0.75rem;
+  gap: 12px;
   list-style: none;
 }
 
 .icon {
   display: grid;
   place-items: center;
-  width: 3rem;
+  width: 48px;
   aspect-ratio: 1;
   border: 1px solid currentColor;
   border-radius: var(--radius);
@@ -98,7 +98,7 @@
 
 .index {
   align-self: start;
-  padding-top: 0.6rem;
+  padding-top: 9.6px;
   color: var(--color-accent);
   font-family: var(--font-mono);
   font-size: 0.8125rem;
@@ -107,7 +107,7 @@
 
 .main {
   display: grid;
-  gap: 0.6rem;
+  gap: 9.6px;
 }
 
 .meta {
@@ -135,7 +135,7 @@
 }
 
 .role {
-  --row-gap: clamp(1rem, 2.5vw, 2.5rem);
+  --row-gap: clamp(16px, 2.5vw, 40px);
   position: relative;
   isolation: isolate;
   transition: color 0.4s var(--ease-out);
@@ -186,7 +186,7 @@
 
 .role:has(:focus-visible) .title,
 .role:hover .title {
-  transform: translateX(1rem);
+  transform: translateX(16px);
 }
 
 .role:has(:focus-visible),
@@ -226,18 +226,18 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--row-gap);
   align-items: center;
-  padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter);
+  padding: clamp(24px, 3vw, 40px) var(--gutter);
 }
 
 .summary {
-  max-width: 36rem;
+  max-width: 576px;
   color: var(--color-ink-soft);
   font-size: 1rem;
   transition: color 0.4s var(--ease-out);
 }
 
 .tag {
-  padding: 0.3rem 0.6rem;
+  padding: 4.8px 9.6px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
   font-family: var(--font-mono);
@@ -249,7 +249,7 @@
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 8px;
   list-style: none;
 }
 
@@ -272,7 +272,7 @@
 
 .toggle {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) minmax(10rem, 13rem) 7rem auto;
+  grid-template-columns: 48px minmax(0, 1fr) minmax(160px, 208px) 112px auto;
   gap: var(--row-gap);
   align-items: center;
   width: 100%;
@@ -288,7 +288,7 @@ button.toggle {
   .arrow,
   .arrowSpace {
     align-self: start;
-    width: 2.5rem;
+    width: 40px;
   }
 
   .credits,
@@ -298,7 +298,7 @@ button.toggle {
 
   .details {
     grid-template-columns: minmax(0, 1fr);
-    padding-left: calc(var(--gutter) + 2rem + var(--row-gap));
+    padding-left: calc(var(--gutter) + 32px + var(--row-gap));
   }
 
   /* Beside the dates, so the title keeps the full width. */
@@ -306,7 +306,7 @@ button.toggle {
   .iconSpace {
     grid-column: 3;
     grid-row: 3;
-    width: 2.5rem;
+    width: 40px;
   }
 
   .period {
@@ -315,6 +315,6 @@ button.toggle {
   }
 
   .toggle {
-    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
   }
 }

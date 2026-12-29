@@ -14,9 +14,9 @@
 .skip-link {
   position: fixed;
   z-index: 200;
-  top: 0.75rem;
-  left: 0.75rem;
-  padding: 0.75rem 1rem;
+  top: 12px;
+  left: 12px;
+  padding: 12px 16px;
   border-radius: var(--radius);
   background: var(--color-ink);
   color: var(--color-paper);
@@ -57,16 +57,21 @@
   --color-line: rgb(11 13 18 / 14%);
   --color-line-inverse: rgb(236 239 243 / 16%);
   --focus-color: var(--color-accent);
-  --radius: 0.25rem;
+  --radius: 4px;
   --font-display: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --gutter: clamp(1.25rem, 4vw, 3.5rem);
-  --section-space: clamp(6rem, 14vw, 12rem);
+  --gutter: clamp(20px, 4vw, 56px);
+  --section-space: clamp(96px, 14vw, 192px);
+  /* Section links land with the label right under the header, not at the top of the large spacing. */
+  --section-landing: calc(12px - var(--section-space));
   /* Display name stacked on two lines: indents TÄHE so its H stands under the N of MAIRON.
      Measured in the display font at weight 500 and -0.02em letter spacing; em-based, so it
      holds at every size. Change it with those settings. */
   --name-indent: 2.094em;
-  --header-height: 4.5rem;
+  /* Largest size at which the stacked name (about 4.65em wide) fits between the gutters, so
+     larger browser text or a very narrow screen cannot cut it off. */
+  --name-fit: calc((100vw - 2 * var(--gutter)) / 4.65);
+  --header-height: 72px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   color-scheme: light;

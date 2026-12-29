@@ -57,6 +57,7 @@ export type SiteContent = {
   /** Path or URL of a portrait photo, such as `/portrait.jpg` in `public/`. Omit to show a monogram card. */
   portrait?: string;
   disciplines: Discipline[];
+  /** Line breaks (`\n`) in `lead` are shown as separate rows. */
   bio: { lead: string; body: string[] };
   stats: Stat[];
   experience: Role[];
@@ -100,22 +101,22 @@ const linkedIn = 'https://www.linkedin.com/in/mairon-tahe/';
 
 export const site: SiteContent = {
   name: { first: 'Mairon', last: 'Tähe' },
-  location: 'Tartu, Estonia / Remote',
+  location: 'Tartu, Estonia',
   portrait: '/portrait.jpg',
   disciplines: [
     {
       title: 'Front End Engineer',
       summary:
-        'Four years of building and improving products with React and TypeScript, contributing to broader system design and AI-related context engineering.',
+        'Five years of building and improving products with React and TypeScript, from early prototypes to features customers use every day.',
     },
     {
       title: 'Data Operations',
       summary:
-        'ML training cycles, data analytics and annotation workflow development, including helping establish a team focused on streamlining machine learning processes.',
+        'Data annotation and analytics for iterative ML model training; helping establish a dedicated data team to further improve workflows.',
     },
   ],
   bio: {
-    lead: "I'm a software engineer from Tartu with four years of front-end experience in Product and Machine Learning teams.",
+    lead: "I'm a software engineer from Tartu\nwith four years of engineering experience\nin Product and Machine Learning teams.",
     body: [
       'I have owned and maintained three customer-facing products, at times as the sole contributor, and was one of the founding developers of an in-house annotation tool that powered machine learning model training. The work spans microfrontends embedded in e\u2011commerce websites, internal identity verification tools and broader system design, most often in React and TypeScript, with LLM context engineering in recent projects.',
       "I've also spent considerable time on back-end and DevOps work: database schemas, APIs, CI/CD and monitoring. Earlier I worked on ML training cycles, data analytics and annotation workflows, and helped set up a team to streamline machine learning processes.",
@@ -135,30 +136,29 @@ export const site: SiteContent = {
       period: '2024 – 2025',
       duration: '1 yr 10 mos',
       location: 'Tartu, Estonia (Remote)',
-      summary: 'Product development, context engineering, database schema design and CI/CD.',
+      summary: 'Product development, AI-assisted development, database schema design and CI/CD.',
       details: {
         about: [
           'Built and maintained microfrontends embedded in e\u2011commerce websites, helping shoppers find the products they are looking for.',
-          'Extracted services from a monolithic architecture into standalone systems, so each one carries only the dependencies it needs.',
-          'Refactored CI settings, so that each microfrontend could be deployed independently.',
+          'Held full ownership of the front end for over a year, from customer integrations to production releases. Helped reduce our side of customer integration from several days to a few hours, partly by making product configuration modular.',
+          'Moved the front end to ArgoCD as part of a company-wide migration, with automatic staging releases and on-demand production releases.',
           'Supported the back-end team with database schema changes and migrations. Worked with Product, Design and the machine learning team to build visual proofs of concept for experiments that could become products for our customers.',
         ],
         competencies: [
           'Product development',
-          'Context engineering (LLM)',
+          'AI-assisted development',
           'Database schema design',
-          'On-call',
           'Typescript',
           'React',
           'Figma',
           'PostgreSQL',
           'GraphQL',
           'CI/CD',
+          'Monitoring',
         ],
         highlights: [
-          'Owned and maintained three customer-facing products, at times as the sole contributor.',
-          "Refactored the microfrontends' configuration into modular settings, making it easy to match each product to a customer's website.",
-          'Moved the entire front-end stack to ArgoCD for better control over deployments.',
+          'Contributed to product discovery features that delivered 4.8x higher conversion, a 31% GMV uplift and 30% more repeat customers across different retailers.',
+          'Split a monolithic front end into independently deployable services, cutting a typical deployment from 30–45 minutes to 5–10.',
         ],
       },
     },
@@ -172,14 +172,11 @@ export const site: SiteContent = {
       summary: 'Product development in the Data Annotation and Verification Tools teams.',
       details: {
         about: [
-          'As part of the Data Annotation team, developed and maintained the annotation tool that powered iterative machine learning model training.',
-          'With the Verification Tools team, built and maintained internal tools supporting identity verification (IDV) processes.',
-          'Occasionally worked on data migrations and database schema design.',
+          'Built and maintained three kinds of internal tools: a training-data platform, a document database, and identity verification and back-office apps.',
         ],
         competencies: [
           'Product development',
           'DB schemas & migrations',
-          'On-call',
           'TypeScript',
           'React',
           'Figma',
@@ -187,10 +184,11 @@ export const site: SiteContent = {
           'GraphQL',
           'Python',
           'CI/CD',
+          'Monitoring',
         ],
         highlights: [
-          'One of the founding developers of the in-house annotation tool, chosen over open-source alternatives.',
-          "Designed and implemented the annotation tool's database architecture, beyond my front-end role.",
+          'Took the training-data platform from proof of concept to a production tool, first as its main developer and then with a dedicated team.',
+          'Designed its database so that annotations could be queried directly and compared with earlier versions, replacing large file exports.',
         ],
       },
     },
@@ -204,7 +202,8 @@ export const site: SiteContent = {
       summary: 'Data annotation for classification and extraction models.',
       details: {
         about: [
-          'Annotated, managed and analyzed data in an iterative machine learning model training cycle, supporting the data scientists.',
+          'Annotated and analysed data for document classification, data extraction and segmentation models, including contributing to document coverage that now spans 12,500+ document types.',
+          'Helped set up GDPR-compliant processes for storing, retaining and remotely accessing sensitive training data.',
         ],
         competencies: [
           'Data Annotation',
@@ -217,9 +216,8 @@ export const site: SiteContent = {
           'Looker / Redash',
         ],
         highlights: [
-          'Helped form the Data Operations team to further streamline machine learning processes.',
-          'Built legally compliant processes around data management.',
-          'Grew into the Frontend Developer role, supporting the same teams as an individual contributor.',
+          'Helped hire, train and organise a new Data Operations team, writing documentation and teaching topics such as databases.',
+          'Started developing internal tools alongside annotation work, which led to a full-time engineering role.',
         ],
       },
     },

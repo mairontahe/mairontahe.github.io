@@ -16,8 +16,8 @@
 
 .list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: clamp(3rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(32px, 5vw, 64px) clamp(24px, 4vw, 56px);
   list-style: none;
 }
 
@@ -28,7 +28,7 @@
 .rule {
   display: block;
   height: 1px;
-  margin-block: 1.5rem 1rem;
+  margin-block: 24px 16px;
   background: var(--color-paper);
   transform: scaleX(0);
   transform-origin: left;
@@ -48,9 +48,10 @@
      header (10). */
   position: relative;
   z-index: 6;
-  margin-inline: clamp(0.5rem, 1.5vw, 1.25rem);
-  padding: var(--section-space) var(--gutter);
-  border-radius: clamp(0.5rem, 1vw, 0.75rem);
+  margin-inline: clamp(8px, 1.5vw, 20px);
+  /* Tighter than the open sections, so the background shows below the panel as well as above. */
+  padding: clamp(56px, 8.5vw, 120px) var(--gutter);
+  border-radius: clamp(8px, 1vw, 12px);
   background: var(--color-ink);
   color: var(--color-paper);
   --focus-color: var(--color-signal);

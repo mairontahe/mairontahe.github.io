@@ -12,9 +12,9 @@
 /* A small ink tag above the text; fades in when the text has been copied. */
 .notice {
   position: absolute;
-  bottom: calc(100% + 0.4rem);
+  bottom: calc(100% + 6.4px);
   left: 0;
-  padding: 0.25rem 0.5rem;
+  padding: 4px 8px;
   border-radius: var(--radius);
   background: var(--color-ink);
   color: var(--color-paper);
@@ -24,7 +24,7 @@
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(0.25rem);
+  transform: translateY(4px);
   transition:
     opacity 0.25s var(--ease-out),
     transform 0.25s var(--ease-out);

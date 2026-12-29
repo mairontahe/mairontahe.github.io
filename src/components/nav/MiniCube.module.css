@@ -1,7 +1,7 @@
 .canvas {
   display: block;
-  width: 1.1rem;
-  height: 1.1rem;
+  width: 17.6px;
+  height: 17.6px;
 }
 
 /* Colours chosen for the header's difference blend: light faces read as dark on the paper
@@ -13,7 +13,7 @@
   /* Black lines turn into the background colour under the blend, reading as gaps. */
   --cube-edge: #000000;
   display: block;
-  margin-right: 0.5rem;
+  margin-right: 8px;
 }
 
 @media (max-width: 720px) {

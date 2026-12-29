@@ -5,8 +5,8 @@
 .label {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  gap: 12px;
+  margin-bottom: clamp(40px, 6vw, 72px);
   color: var(--color-ink-soft);
   font-family: var(--font-mono);
   font-size: 0.8125rem;

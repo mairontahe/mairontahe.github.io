@@ -2,12 +2,12 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.5rem 2.5rem;
+  gap: 24px 40px;
 }
 
 .addresses {
   display: grid;
-  gap: 0.4rem;
+  gap: 6.4px;
   color: var(--color-ink-soft);
   font-family: var(--font-mono);
   font-size: 0.875rem;
@@ -16,8 +16,8 @@
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 1rem;
-  padding: clamp(1.1rem, 2vw, 1.6rem) clamp(1.75rem, 3vw, 2.75rem);
+  gap: 16px;
+  padding: clamp(17.6px, 2vw, 25.6px) clamp(28px, 3vw, 44px);
   border-radius: var(--radius);
   background: var(--color-ink);
   color: var(--color-paper);
@@ -46,19 +46,20 @@
 
 .contact {
   padding: var(--section-space) var(--gutter);
-  /* Section links land just above the label, not at the top of the large spacing. */
-  scroll-margin-top: calc(2rem - var(--section-space));
+  scroll-margin-top: var(--section-landing);
 }
 
 .email {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 9.6px;
 }
 
 .heading {
   max-width: 14ch;
-  font-size: clamp(3rem, 9vw, 8.5rem);
+  /* The second value keeps the longest word, "remembering." (6.03em), on screen when browser
+     text is enlarged. */
+  font-size: min(clamp(3rem, 9vw, 8.5rem), calc((100vw - 2 * var(--gutter)) / 6.1));
   letter-spacing: -0.05em;
   line-height: 0.95;
 }
@@ -71,7 +72,7 @@
 }
 
 .mail svg {
-  width: 1.15rem;
+  width: 18.4px;
 }
 
 .mail:focus-visible .tip,
@@ -85,14 +86,14 @@
   display: inline-flex;
   align-items: center;
   justify-self: start;
-  gap: 0.6rem;
+  gap: 9.6px;
   color: inherit;
   text-underline-offset: 0.25em;
   transition: color 0.25s var(--ease-out);
 }
 
 .resume svg {
-  width: 1.15rem;
+  width: 18.4px;
   color: var(--color-ink);
 }
 
@@ -104,18 +105,18 @@
 
 /* A fixed square after the address, so the cube sits beside it rather than far to the right. */
 .slot {
-  flex: 0 0 12.6rem;
+  flex: 0 0 201.6px;
   align-self: stretch;
-  min-height: 12.6rem;
-  margin-left: 2rem;
+  min-height: 201.6px;
+  margin-left: 32px;
 }
 
 /* "Send mail" label above the icon on hover or keyboard focus. */
 .tip {
   position: absolute;
-  bottom: calc(100% + 0.4rem);
+  bottom: calc(100% + 6.4px);
   left: 50%;
-  padding: 0.25rem 0.5rem;
+  padding: 4px 8px;
   border-radius: var(--radius);
   background: var(--color-ink);
   color: var(--color-paper);
@@ -125,23 +126,23 @@
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transform: translate(-50%, 0.25rem);
+  transform: translate(-50%, 4px);
   transition:
     opacity 0.25s var(--ease-out),
     transform 0.25s var(--ease-out);
 }
 
 .wave {
-  width: min(100%, 32rem);
-  height: 2.5rem;
-  margin-block: clamp(2rem, 4vw, 3.5rem);
+  width: min(100%, 512px);
+  height: 40px;
+  margin-block: clamp(32px, 4vw, 56px);
   color: var(--color-accent);
 }
 
 @media (max-width: 720px) {
   .slot {
     flex: 1 1 100%;
-    min-height: 9rem;
+    min-height: 144px;
     margin-left: 0;
   }
 }

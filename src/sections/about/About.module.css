@@ -1,17 +1,16 @@
 .about {
   padding: var(--section-space) var(--gutter);
-  /* Section links land just above the label, not at the top of the large spacing. */
-  scroll-margin-top: calc(2rem - var(--section-space));
+  scroll-margin-top: var(--section-landing);
 }
 
 .about > :first-child {
   /* Closer to the text than other labels, so the label, text and key facts share one screen. */
-  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  margin-bottom: clamp(24px, 3vw, 40px);
 }
 
 .body {
   display: grid;
-  gap: 0.75rem;
+  gap: 12px;
   color: var(--color-ink-soft);
   font-size: clamp(1rem, 1.3vw, 1.15rem);
   line-height: 1.5;
@@ -19,17 +18,17 @@
 
 .bodyRow {
   display: grid;
-  grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
+  grid-template-columns: minmax(0, 544px) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
 }
 
 .caption {
   position: absolute;
-  inset: auto 1.25rem 1.25rem;
+  inset: auto 20px 20px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 16px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -60,37 +59,40 @@
 .copy {
   display: grid;
   align-content: space-between;
-  gap: 2rem;
+  gap: 32px;
 }
 
 .details {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  gap: 1.5rem;
-  padding-top: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(192px, 1fr));
+  gap: 24px;
+  padding-top: 16px;
   border-top: 1px solid var(--color-line);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr);
-  gap: clamp(2.5rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 1.6fr) minmax(256px, 1fr);
+  gap: clamp(40px, 6vw, 96px);
   align-items: stretch;
 }
 
 .lead {
-  font-size: clamp(1.6rem, 3.4vw, 3.1rem);
+  /* Sized so the longest written row fits the column without wrapping. */
+  font-size: clamp(1.5rem, 2.8vw, 3.1rem);
   font-weight: 400;
   letter-spacing: -0.025em;
   line-height: 1.15;
   text-indent: 15%;
+  /* Keeps the line breaks written in the content. */
+  white-space: pre-line;
 }
 
 .mark {
   position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  width: 1rem;
+  top: 20px;
+  right: 20px;
+  width: 16px;
   color: var(--color-signal);
 }
 
@@ -112,11 +114,11 @@
 }
 
 .slot {
-  min-height: 8rem;
+  min-height: 128px;
 }
 
 .term {
-  margin-bottom: 0.35rem;
+  margin-bottom: 5.6px;
   color: var(--color-ink-soft);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -126,12 +128,12 @@
 
 .trail {
   display: flex;
-  gap: 0.4rem;
+  gap: 6.4px;
   color: var(--color-signal);
 }
 
 .trail svg {
-  width: 0.55rem;
+  width: 8.8px;
 }
 
 @media (max-width: 860px) {
@@ -146,7 +148,7 @@
 
   .card {
     order: 1;
-    max-width: 26rem;
+    max-width: 416px;
   }
 
   /* One column: the portrait follows the opening line instead of closing the section. */
@@ -156,7 +158,7 @@
 
   .grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 32px;
   }
 
   /*
@@ -175,5 +177,12 @@
 
   .slot {
     display: none;
+  }
+}
+
+/* Phones are too narrow for the written rows, so the text wraps on its own. */
+@media (max-width: 520px) {
+  .lead {
+    white-space: normal;
   }
 }

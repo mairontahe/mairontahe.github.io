@@ -1,7 +1,6 @@
 .experience {
   padding-block: var(--section-space);
-  /* Section links land just above the label, not at the top of the large spacing. */
-  scroll-margin-top: calc(2rem - var(--section-space));
+  scroll-margin-top: var(--section-landing);
 }
 
 .inner {
@@ -17,7 +16,7 @@
 }
 
 .slot {
-  flex: 0 1 clamp(6rem, 14vw, 12rem);
+  flex: 0 1 clamp(96px, 14vw, 192px);
   min-width: 0;
   align-self: stretch;
   margin-left: auto;
