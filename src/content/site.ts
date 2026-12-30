@@ -77,7 +77,7 @@ export type SiteContent = {
     action: string;
     url: string;
     email: string;
-    /** A resume PDF in `public/`, linked under the email. Omit to hide the link. */
+    /** A CV in `public/`, linked under the email and in the footer. Omit to hide both links. */
     resume?: { label: string; url: string };
   };
   socials: { label: string; url: string }[];
@@ -266,8 +266,7 @@ export const site: SiteContent = {
     action: 'Connect on LinkedIn',
     url: linkedIn,
     email: 'mairon@murena.io',
-    // Add public/resume.pdf, then uncomment to show the "Download resume" link.
-    // resume: { label: 'Download resume', url: '/resume.pdf' },
+    resume: { label: 'Download CV', url: '/mairon-tahe-cv.pdf' },
   },
   certificates: [
     {

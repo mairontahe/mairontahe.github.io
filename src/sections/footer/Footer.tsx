@@ -3,8 +3,9 @@ import { ArrowUp } from '../../components/icons/Icons';
 import { copyrightYear, site } from '../../content/site';
 import styles from './Footer.module.css';
 
-/** Capability columns, the oversized name, and the closing line with LinkedIn. */
+/** Capability columns, the oversized name, and the closing line with LinkedIn, email and CV. */
 export function Footer() {
+  const { resume } = site.contact;
   return (
     <footer className={styles.footer}>
       <div className={styles.columns}>
@@ -39,6 +40,11 @@ export function Footer() {
           <a className={styles.social} href={`mailto:${site.contact.email}`}>
             Email
           </a>
+          {resume && (
+            <a className={styles.social} href={resume.url} download>
+              {resume.label}
+            </a>
+          )}
         </span>
         <a className={styles.top} href="#top">
           <ArrowUp />

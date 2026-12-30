@@ -81,14 +81,16 @@
   transform: translateX(-50%);
 }
 
-/* Sits under the email like a second address line; the underline marks hover without colour alone. */
+/* Sits under the email like a second address line, underlined like the footer links. */
 .resume {
   display: inline-flex;
   align-items: center;
   justify-self: start;
   gap: 9.6px;
   color: inherit;
-  text-underline-offset: 0.25em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
   transition: color 0.25s var(--ease-out);
 }
 
@@ -100,7 +102,6 @@
 .resume:focus-visible,
 .resume:hover {
   color: var(--color-accent);
-  text-decoration: underline;
 }
 
 /* A fixed square after the address, so the cube sits beside it rather than far to the right. */
