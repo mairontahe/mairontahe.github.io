@@ -204,6 +204,15 @@
 /* Phones are too narrow for the written rows, so the text wraps on its own, centred and without
    the first-row indent, which would push that row off centre. */
 @media (max-width: 520px) {
+  /* Shows about one and a half paragraphs; the rest scrolls inside. The faded foot hints at more,
+     and the padding lets the last lines scroll clear of it. */
+  .body {
+    max-height: 11lh;
+    overflow-y: auto;
+    padding-bottom: 2lh;
+    mask-image: linear-gradient(to top, transparent, black 2lh);
+  }
+
   .details {
     grid-template-columns: 1fr;
   }
