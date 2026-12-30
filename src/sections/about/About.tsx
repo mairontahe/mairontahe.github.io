@@ -1,5 +1,6 @@
 import { CubeAnchor } from '../../components/cube/CubeAnchor';
 import { Diamond } from '../../components/decor/Decor';
+import { Emphasis } from '../../components/emphasis/Emphasis';
 import { Reveal } from '../../components/reveal/Reveal';
 import { SectionLabel } from '../../components/section-label/SectionLabel';
 import { site } from '../../content/site';
@@ -16,7 +17,7 @@ export function About() {
   });
   const initials = `${site.name.first[0] ?? ''}${site.name.last[0] ?? ''}`;
   return (
-    <section className={styles.about} id="about" aria-labelledby="about-title">
+    <section className={styles.about} id="about" aria-labelledby="about-title" tabIndex={-1}>
       <SectionLabel section="about" />
       <div className={styles.grid}>
         <div className={styles.copy}>
@@ -31,13 +32,7 @@ export function About() {
               {site.bio.body.map((paragraph) => (
                 <p key={paragraph}>
                   {splitEmphasis(paragraph).map((part) =>
-                    part.emphasised ? (
-                      <strong key={part.text} className={styles.emphasis}>
-                        {part.text}
-                      </strong>
-                    ) : (
-                      part.text
-                    ),
+                    part.emphasised ? <Emphasis key={part.text}>{part.text}</Emphasis> : part.text,
                   )}
                 </p>
               ))}

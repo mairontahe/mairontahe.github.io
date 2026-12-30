@@ -1,0 +1,12 @@
+/* The underline is a background, which can grow; across wrapped lines it draws one after another. */
+.emphasis {
+  padding-bottom: 1px;
+  background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 0 1px no-repeat;
+  font-weight: inherit;
+  /* The delay lets the text itself fade in first. */
+  transition: background-size 1.1s var(--ease-in-out) 0.5s;
+}
+
+.emphasis[data-visible='true'] {
+  background-size: 100% 1px;
+}

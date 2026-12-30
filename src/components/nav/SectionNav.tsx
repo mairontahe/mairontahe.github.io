@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { sections, site } from '../../content/site';
-import { useActiveSection } from '../../lib/navigation/useActiveSection';
+import { useActiveSection, usePageAtTop } from '../../lib/navigation/useActiveSection';
 import { adjustedLanding, phoneQuery, useHashLanding } from '../../lib/navigation/useHashLanding';
 import { MiniCube } from './MiniCube';
 import styles from './SectionNav.module.css';
@@ -13,6 +13,8 @@ function landOnSection(event: MouseEvent<HTMLAnchorElement>, id: string) {
   event.preventDefault();
   window.history.pushState(null, '', `#${id}`);
   window.scrollTo({ top });
+  // As the browser does for its own landings, so the next Tab continues from the section.
+  document.getElementById(id)?.focus({ preventScroll: true });
 }
 
 type SectionNavProps = {
@@ -27,6 +29,8 @@ export function SectionNav({ menuOpen, onMenuChange }: SectionNavProps) {
   const active = useActiveSection(sectionIds);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [spins, setSpins] = useState(0);
+  // At the top the name skips to the content; anywhere else it leads back up.
+  const skips = usePageAtTop();
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -52,10 +56,12 @@ export function SectionNav({ menuOpen, onMenuChange }: SectionNavProps) {
     <header className={styles.header} data-menu-open={menuOpen}>
       <a
         className={styles.mark}
-        href="#top"
-        onClick={() => {
+        href={skips ? '#about' : '#top'}
+        aria-label={skips ? `${site.name.first} ${site.name.last}, skip to content` : undefined}
+        onClick={(event) => {
           onMenuChange(false);
           setSpins((count) => count + 1);
+          if (skips) landOnSection(event, 'about');
         }}
       >
         <MiniCube spins={spins} />
@@ -78,7 +84,10 @@ export function SectionNav({ menuOpen, onMenuChange }: SectionNavProps) {
           {sections.map((section, index) =>
             // The name at the top left already returns to the top, so the menu skips it.
             section.id === 'top' ? null : (
-              <li key={section.id}>
+              <li
+                key={section.id}
+                style={{ '--item-delay': `${(index * 0.07).toFixed(2)}s` } as CSSProperties}
+              >
                 <a
                   className={styles.link}
                   href={`#${section.id}`}
@@ -88,8 +97,12 @@ export function SectionNav({ menuOpen, onMenuChange }: SectionNavProps) {
                     landOnSection(event, section.id);
                   }}
                 >
-                  <span className={styles.index}>{String(index).padStart(2, '0')}.</span>
-                  <span className={styles.text}>{section.label}</span>
+                  <span className={styles.linkMask}>
+                    <span className={styles.linkInner}>
+                      <span className={styles.index}>{String(index).padStart(2, '0')}.</span>
+                      <span className={styles.text}>{section.label}</span>
+                    </span>
+                  </span>
                 </a>
               </li>
             ),

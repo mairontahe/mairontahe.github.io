@@ -16,9 +16,6 @@ export default function App() {
   return (
     <>
       <Backdrop />
-      <a className="skip-link" href="#about" inert={menuOpen}>
-        Skip to content
-      </a>
       <SectionNav menuOpen={menuOpen} onMenuChange={setMenuOpen} />
       <div inert={menuOpen}>
         <CubeGuide />

@@ -5,6 +5,29 @@
   gap: 24px 40px;
 }
 
+/* The email and the CV download: one link each, text and icon, underlined like the footer links. */
+.address {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 9.6px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: color 0.25s var(--ease-out);
+}
+
+.address svg {
+  width: 18.4px;
+  color: var(--color-ink);
+}
+
+.address:focus-visible,
+.address:hover {
+  color: var(--color-accent);
+}
+
 .addresses {
   display: grid;
   gap: 6.4px;
@@ -49,12 +72,6 @@
   scroll-margin-top: var(--section-landing);
 }
 
-.email {
-  display: inline-flex;
-  align-items: center;
-  gap: 9.6px;
-}
-
 .heading {
   max-width: 14ch;
   /* The second value keeps the longest word, "remembering." (6.03em), on screen when browser
@@ -64,73 +81,12 @@
   line-height: 0.95;
 }
 
-.mail {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  color: var(--color-ink);
-}
-
-.mail svg {
-  width: 18.4px;
-}
-
-.mail:focus-visible .tip,
-.mail:hover .tip {
-  opacity: 1;
-  transform: translateX(-50%);
-}
-
-/* Sits under the email like a second address line, underlined like the footer links. */
-.resume {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  gap: 9.6px;
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
-  transition: color 0.25s var(--ease-out);
-}
-
-.resume svg {
-  width: 18.4px;
-  color: var(--color-ink);
-}
-
-.resume:focus-visible,
-.resume:hover {
-  color: var(--color-accent);
-}
-
 /* A fixed square after the address, so the cube sits beside it rather than far to the right. */
 .slot {
   flex: 0 0 201.6px;
   align-self: stretch;
   min-height: 201.6px;
   margin-left: 32px;
-}
-
-/* "Send mail" label above the icon on hover or keyboard focus. */
-.tip {
-  position: absolute;
-  bottom: calc(100% + 6.4px);
-  left: 50%;
-  padding: 4px 8px;
-  border-radius: var(--radius);
-  background: var(--color-ink);
-  color: var(--color-paper);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, 4px);
-  transition:
-    opacity 0.25s var(--ease-out),
-    transform 0.25s var(--ease-out);
 }
 
 .wave {

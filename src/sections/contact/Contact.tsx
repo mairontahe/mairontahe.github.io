@@ -1,6 +1,5 @@
 import { CubeAnchor } from '../../components/cube/CubeAnchor';
 import { Wave } from '../../components/decor/Decor';
-import { CopyText } from '../../components/copy/CopyText';
 import { ArrowUpRight, Download, Mail } from '../../components/icons/Icons';
 import { Reveal } from '../../components/reveal/Reveal';
 import { SectionLabel } from '../../components/section-label/SectionLabel';
@@ -24,17 +23,12 @@ export function Contact() {
           <span className="visually-hidden">(opens in a new tab)</span>
         </a>
         <span className={styles.addresses}>
-          <span className={styles.email}>
-            <CopyText text={contact.email} />
-            <a className={styles.mail} href={`mailto:${contact.email}`} aria-label="Send mail">
-              <Mail />
-              <span className={styles.tip} aria-hidden="true">
-                Send mail
-              </span>
-            </a>
-          </span>
+          <a className={styles.address} href={`mailto:${contact.email}`}>
+            <span>{contact.email}</span>
+            <Mail />
+          </a>
           {contact.resume && (
-            <a className={styles.resume} href={contact.resume.url} download>
+            <a className={styles.address} href={contact.resume.url} download>
               <span>{contact.resume.label}</span>
               <Download />
             </a>
