@@ -33,7 +33,7 @@
 .track {
   display: flex;
   width: max-content;
-  animation: loop 50s linear infinite;
+  animation: loop 100s linear infinite;
 }
 
 @keyframes loop {
