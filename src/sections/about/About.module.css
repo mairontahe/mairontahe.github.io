@@ -180,9 +180,13 @@
   }
 }
 
-/* Phones are too narrow for the written rows, so the text wraps on its own. */
+/* Phones are too narrow for the written rows, so the text wraps on its own, centred and without
+   the first-row indent, which would push that row off centre. */
 @media (max-width: 520px) {
   .lead {
+    text-align: center;
+    text-indent: 0;
+    text-wrap: balance;
     white-space: normal;
   }
 }

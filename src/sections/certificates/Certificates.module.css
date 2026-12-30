@@ -1,4 +1,7 @@
+/* At least one screen tall, so Contact stays out of view when the header link lands here. The large
+   viewport unit also covers phones whose browser bar hides while scrolling. */
 .certificates {
+  min-height: 100lvh;
   padding: var(--section-space) var(--gutter) 0;
   scroll-margin-top: var(--section-landing);
 }

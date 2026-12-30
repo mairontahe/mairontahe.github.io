@@ -139,10 +139,26 @@
   color: var(--color-accent);
 }
 
+/* The button has its own row; the addresses start right under it, with the cube on their right. */
 @media (max-width: 720px) {
+  .actions {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
   .slot {
-    flex: 1 1 100%;
-    min-height: 144px;
+    align-self: start;
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 144px;
+    min-height: 0;
     margin-left: 0;
   }
 }
