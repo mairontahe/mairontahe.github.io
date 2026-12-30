@@ -44,7 +44,8 @@
 .bullet {
   flex: none;
   width: 9.6px;
-  margin-top: 0.45em;
+  /* One text line tall, so the diamond sits beside the first line of a wrapped highlight. */
+  height: 1lh;
   color: var(--color-accent);
 }
 
