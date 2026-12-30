@@ -85,6 +85,7 @@ export function About() {
             </span>
           </figcaption>
         </Reveal>
+        <CubeAnchor className={styles.sideSlot} name="about" />
       </div>
     </section>
   );

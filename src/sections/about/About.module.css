@@ -113,6 +113,11 @@
   filter: saturate(0.75);
 }
 
+/* The cube's spot in the one-column layout, where the spot beside the text has no room. */
+.sideSlot {
+  display: none;
+}
+
 .slot {
   min-height: 128px;
 }
@@ -141,13 +146,19 @@
     grid-template-columns: 1fr;
   }
 
+  .bodyRow {
+    grid-row: 3;
+  }
+
   .bodyRow,
-  .details {
-    order: 2;
+  .details,
+  .lead {
+    grid-column: 1 / -1;
   }
 
   .card {
-    order: 1;
+    grid-row: 2;
+    width: 100%;
     max-width: 416px;
   }
 
@@ -156,8 +167,12 @@
     display: contents;
   }
 
+  .details {
+    grid-row: 4;
+  }
+
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 416px) minmax(0, 1fr);
     gap: 32px;
   }
 
@@ -175,6 +190,12 @@
     will-change: transform;
   }
 
+  /* Beside the portrait. */
+  .sideSlot {
+    display: block;
+    grid-row: 2;
+  }
+
   .slot {
     display: none;
   }
@@ -183,10 +204,27 @@
 /* Phones are too narrow for the written rows, so the text wraps on its own, centred and without
    the first-row indent, which would push that row off centre. */
 @media (max-width: 520px) {
+  .details {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
   .lead {
     text-align: center;
     text-indent: 0;
     text-wrap: balance;
     white-space: normal;
+  }
+
+  /* The portrait fills the row, so the spot is on the right of the key facts instead. */
+  .sideSlot {
+    grid-row: 4;
+    grid-column: 1;
+    justify-self: end;
+    width: calc(100% - 208px);
+    max-width: 144px;
   }
 }

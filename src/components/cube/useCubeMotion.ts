@@ -1,6 +1,14 @@
 import { useEffect, type RefObject } from 'react';
 import { usePrefersReducedMotion } from '../../lib/motion/usePrefersReducedMotion';
-import { approach, fitSquare, pickAnchor, type Anchor } from '../../lib/placement/placement';
+import {
+  approach,
+  fitSquare,
+  isOnScreen,
+  nearestEdge,
+  pickAnchor,
+  pickMove,
+  type Anchor,
+} from '../../lib/placement/placement';
 import { canvasPixels, drawCubes, readCubePalette } from '../../lib/voxels/draw';
 import { multiply, rotationX, rotationY, turnBy } from '../../lib/voxels/rotation';
 import { pageBlock, pageDensity } from './cubeShape';
@@ -31,6 +39,7 @@ function readAnchors(): Anchor[] {
     return {
       name: element.dataset.cubeAnchor ?? '',
       box: { left, top, width, height },
+      sectionTop: element.closest('section')?.getBoundingClientRect().top ?? top,
       focus: element.dataset.cubeFocus === 'true',
     };
   });
@@ -55,7 +64,7 @@ export function useCubeMotion(
     if (!frame || !canvas || !context) return;
 
     let palette = readCubePalette(canvas);
-    const place = { left: 0, top: 0, side: 0, placed: false };
+    const place = { left: 0, top: 0, side: 0, spot: '' };
     // Starts a quarter turn round the vertical axis, then tilted slightly towards the viewer.
     let orientation = multiply(rotationX(restingTilt), rotationY(startTurn));
     // Current turning speed and the direction the cube drifts in when left alone.
@@ -76,27 +85,42 @@ export function useCubeMotion(
       last = now;
       const control = controlRef.current;
 
-      // Where: the chosen layout spot, reached smoothly unless motion is reduced. Positions are
-      // page coordinates and the frame scrolls with the page, so scrolling alone never moves the
-      // cube against its spot; only a change of spot or layout glides it.
+      // Where: the chosen layout spot. Positions are page coordinates and the frame scrolls with the
+      // page, so scrolling alone never moves the cube against its spot. It glides to each stop down
+      // the page and back from About to the opening screen; other ways up happen out of sight.
       const scroll = window.scrollY;
-      const anchor = pickAnchor(readAnchors(), window.innerHeight, minSide);
+      const viewport = window.innerHeight;
+      const anchors = readAnchors();
+      const next = pickAnchor(anchors, viewport, minSide);
+      let snap = reducedMotion || !place.spot;
+      if (next && next.name !== place.spot) {
+        const cubeSeen = isOnScreen({ top: place.top - scroll, height: place.side }, viewport);
+        const { top, side } = fitSquare(next.box, maxSide);
+        // Its centre has to be in view, so the cube is seen landing and not only passing by.
+        const targetSeen = isOnScreen({ top: top + side / 2, height: 1 }, viewport);
+        const move = snap ? 'jump' : pickMove(place.spot, next.name, cubeSeen, targetSeen);
+        if (move !== 'wait') place.spot = next.name;
+        if (move === 'jump') snap = true;
+        if (move === 'glide') {
+          place.top = nearestEdge(place.top - scroll, place.side, viewport) + scroll;
+        }
+      }
+      const anchor = anchors.find(
+        ({ name, box }) => name === place.spot && Math.min(box.width, box.height) >= minSide,
+      );
       if (anchor) {
         const target = fitSquare(anchor.box, maxSide);
         const targetTop = target.top + scroll;
-        const snap = reducedMotion || !place.placed;
         place.left = snap ? target.left : approach(place.left, target.left, 7, seconds);
         place.top = snap ? targetTop : approach(place.top, targetTop, 7, seconds);
         place.side = snap ? target.side : approach(place.side, target.side, 7, seconds);
-        place.placed = true;
       }
       frame.style.transform = `translate(${place.left}px, ${place.top}px)`;
       frame.style.width = `${place.side}px`;
       frame.style.height = `${place.side}px`;
       // A different attribute from the spots', so the frame never counts itself as a spot.
-      const spot = anchor?.name ?? '';
-      if (frame.dataset.cubeAt !== spot) {
-        frame.dataset.cubeAt = spot;
+      if (frame.dataset.cubeAt !== place.spot) {
+        frame.dataset.cubeAt = place.spot;
         // Spots may set their own colours in CSS, so read them again on arrival.
         palette = readCubePalette(canvas);
       }
@@ -139,8 +163,7 @@ export function useCubeMotion(
 
       const visible =
         place.side > 0 &&
-        place.top - scroll < window.innerHeight &&
-        place.top - scroll + place.side > 0;
+        isOnScreen({ top: place.top - scroll, height: place.side }, window.innerHeight);
       if (visible) {
         // The buffer matches the shown size at the screen's density, so the browser never
         // scales the drawing; it is drawn in a `maxSide` square scaled to fit the buffer.

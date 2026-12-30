@@ -10,6 +10,8 @@ export type Box = {
 export type Anchor = {
   name: string;
   box: Box;
+  /** Top of the page section the spot belongs to, relative to the viewport like `box`. */
+  sectionTop: number;
   /** A spot that takes over while it is on screen, such as an expanded role. */
   focus: boolean;
 };
@@ -30,11 +32,17 @@ export function fitSquare(box: Box, maxSide: number): Square {
   };
 }
 
+/** Whether any part of the box is inside the viewport vertically. */
+export function isOnScreen({ top, height }: Pick<Box, 'top' | 'height'>, viewportHeight: number) {
+  return top < viewportHeight && top + height > 0;
+}
+
 /**
  * The spot the cube should move to. `anchors` are in document order and `box` values are relative
  * to the viewport. A visible focus spot wins. Otherwise the cube prefers spots on screen: the last
  * one past the reading line, or the first one coming up, so it follows the reader down the page.
- * With no spot on screen it stays with the last one passed. Spots smaller than `minSide` are
+ * With no spot on screen it belongs to the last section entered, so scrolling up it keeps its spot
+ * until that whole section has left the bottom of the screen. Spots smaller than `minSide` are
  * skipped, so a cramped layout keeps the cube where it was.
  */
 export function pickAnchor(
@@ -43,19 +51,36 @@ export function pickAnchor(
   minSide: number,
 ): Anchor | undefined {
   const usable = anchors.filter(({ box }) => Math.min(box.width, box.height) >= minSide);
-  const focus = usable.find(
-    ({ focus, box }) => focus && box.top < viewportHeight && box.top + box.height > 0,
-  );
+  const focus = usable.find(({ focus, box }) => focus && isOnScreen(box, viewportHeight));
   if (focus) return focus;
-  const readingLine = viewportHeight * 0.6;
   const flow = usable.filter((anchor) => !anchor.focus);
-  const onScreen = flow.filter(({ box }) => box.top < viewportHeight && box.top + box.height > 0);
-  const candidates = onScreen.length > 0 ? onScreen : flow;
-  let picked = candidates[0];
-  for (const anchor of candidates) {
-    if (anchor.box.top <= readingLine) picked = anchor;
+  const onScreen = flow.filter(({ box }) => isOnScreen(box, viewportHeight));
+  if (onScreen.length > 0) {
+    const readingLine = viewportHeight * 0.6;
+    return onScreen.findLast(({ box }) => box.top <= readingLine) ?? onScreen[0];
   }
-  return picked;
+  return flow.findLast(({ sectionTop }) => sectionTop < viewportHeight) ?? flow[0];
+}
+
+/**
+ * How the cube changes spot. Down the page, and both ways between the opening screen and About, it
+ * glides, waiting until there is something to see. Back up from Experience or Contact it jumps,
+ * waiting until it is off screen.
+ */
+export function pickMove(
+  from: string,
+  to: string,
+  cubeSeen: boolean,
+  targetSeen: boolean,
+): 'glide' | 'jump' | 'wait' {
+  const goesBackUp = from === 'contact' || (from === 'experience' && to !== 'contact');
+  if (goesBackUp) return cubeSeen ? 'wait' : 'jump';
+  return cubeSeen || targetSeen ? 'glide' : 'wait';
+}
+
+/** Brings a cube that is off screen to the nearest screen edge, so it glides in from there. */
+export function nearestEdge(top: number, side: number, viewportHeight: number): number {
+  return Math.min(Math.max(top, -side), viewportHeight);
 }
 
 export const densityRange = { top: 0.6, bottom: 0.22 };

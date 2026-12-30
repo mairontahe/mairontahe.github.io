@@ -4,13 +4,23 @@ import {
   densityForScroll,
   densityRange,
   fitSquare,
+  isOnScreen,
+  nearestEdge,
   pickAnchor,
+  pickMove,
   type Anchor,
 } from './placement';
 
-const anchor = (name: string, top: number, size = 200, focus = false): Anchor => ({
+const anchor = (
+  name: string,
+  top: number,
+  size = 200,
+  focus = false,
+  sectionTop = top,
+): Anchor => ({
   name,
   box: { left: 0, top, width: size, height: size },
+  sectionTop,
   focus,
 });
 
@@ -29,6 +39,15 @@ describe('fitSquare', () => {
 
   it('gives an empty square for an empty box', () => {
     expect(fitSquare({ left: 0, top: 0, width: 0, height: 40 }, 300).side).toBe(0);
+  });
+});
+
+describe('isOnScreen', () => {
+  it('counts a box that is partly inside the viewport, but not one touching its edge', () => {
+    expect(isOnScreen({ top: 950, height: 100 }, 1000)).toBe(true);
+    expect(isOnScreen({ top: -50, height: 100 }, 1000)).toBe(true);
+    expect(isOnScreen({ top: 1000, height: 100 }, 1000)).toBe(false);
+    expect(isOnScreen({ top: -100, height: 100 }, 1000)).toBe(false);
   });
 });
 
@@ -54,6 +73,16 @@ describe('pickAnchor', () => {
     expect(pickAnchor(gap, 1000, 48)?.name).toBe('about');
   });
 
+  it('keeps the spot below the screen until its whole section has left the bottom', () => {
+    const scrollingUp = (sectionTop: number) => [
+      anchor('hero', -4000),
+      anchor('contact', sectionTop + 500, 200, false, sectionTop),
+    ];
+    expect(pickAnchor(scrollingUp(600), 1000, 48)?.name).toBe('contact');
+    expect(pickAnchor(scrollingUp(999), 1000, 48)?.name).toBe('contact');
+    expect(pickAnchor(scrollingUp(1000), 1000, 48)?.name).toBe('hero');
+  });
+
   it('moves into a visible focus spot', () => {
     expect(pickAnchor([...page, anchor('role', 600, 120, true)], 1000, 48)?.name).toBe('role');
   });
@@ -65,6 +94,42 @@ describe('pickAnchor', () => {
   it('skips spots too small for the cube', () => {
     expect(pickAnchor([...page, anchor('role', 600, 30, true)], 1000, 48)?.name).toBe('hero');
     expect(pickAnchor([anchor('tiny', 0, 20)], 1000, 48)).toBeUndefined();
+  });
+});
+
+describe('pickMove', () => {
+  it('glides to every stop further down once either end is in view', () => {
+    expect(pickMove('hero', 'about', false, true)).toBe('glide');
+    expect(pickMove('about', 'experience', true, false)).toBe('glide');
+    expect(pickMove('experience', 'contact', false, true)).toBe('glide');
+    expect(pickMove('about', 'contact', false, true)).toBe('glide');
+    expect(pickMove('experience', 'contact', false, false)).toBe('wait');
+  });
+
+  it('glides back from About to the opening screen', () => {
+    expect(pickMove('about', 'hero', false, true)).toBe('glide');
+    expect(pickMove('about', 'role-0', true, true)).toBe('glide');
+    expect(pickMove('about', 'hero', false, false)).toBe('wait');
+  });
+
+  it('goes back up from later stops only while the cube is off screen', () => {
+    expect(pickMove('contact', 'experience', true, true)).toBe('wait');
+    expect(pickMove('contact', 'experience', false, false)).toBe('jump');
+    expect(pickMove('experience', 'about', false, true)).toBe('jump');
+    expect(pickMove('contact', 'hero', false, true)).toBe('jump');
+  });
+
+  it('glides in and out of expanded roles on the opening screen', () => {
+    expect(pickMove('hero', 'role-0', true, true)).toBe('glide');
+    expect(pickMove('role-0', 'hero', true, true)).toBe('glide');
+  });
+});
+
+describe('nearestEdge', () => {
+  it('moves a far away cube to just outside the screen and leaves a visible one alone', () => {
+    expect(nearestEdge(-4000, 200, 1000)).toBe(-200);
+    expect(nearestEdge(4000, 200, 1000)).toBe(1000);
+    expect(nearestEdge(300, 200, 1000)).toBe(300);
   });
 });
 
