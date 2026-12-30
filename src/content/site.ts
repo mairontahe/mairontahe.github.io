@@ -54,7 +54,7 @@ export type SiteContent = {
   disciplines: Discipline[];
   /**
    * Line breaks (`\n`) in `lead` are shown as separate rows. Phrases in `body` wrapped in `**`
-   * are underlined.
+   * turn bold when first seen.
    */
   bio: { lead: string; body: string[] };
   stats: Stat[];
