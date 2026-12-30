@@ -8,7 +8,9 @@ import {
   pickAnchor,
   pickMove,
   type Anchor,
+  type SpotName,
 } from '../../lib/placement/placement';
+import { samePicture, type Picture } from '../../lib/redraw/redraw';
 import { canvasPixels, drawCubes, readCubePalette } from '../../lib/voxels/draw';
 import { multiply, rotationX, rotationY, turnBy } from '../../lib/voxels/rotation';
 import { pageBlock, pageDensity } from './cubeShape';
@@ -37,7 +39,8 @@ function readAnchors(): Anchor[] {
   return [...document.querySelectorAll<HTMLElement>('[data-cube-anchor]')].map((element) => {
     const { left, top, width, height } = element.getBoundingClientRect();
     return {
-      name: element.dataset.cubeAnchor ?? '',
+      // `CubeAnchor` is the only writer of this attribute, and its name is typed.
+      name: element.dataset.cubeAnchor as SpotName,
       box: { left, top, width, height },
       sectionTop: element.closest('section')?.getBoundingClientRect().top ?? top,
       focus: element.dataset.cubeFocus === 'true',
@@ -64,7 +67,13 @@ export function useCubeMotion(
     if (!frame || !canvas || !context) return;
 
     let palette = readCubePalette(canvas);
-    const place = { left: 0, top: 0, side: 0, spot: '' };
+    const place: { left: number; top: number; side: number; spot: SpotName | '' } = {
+      left: 0,
+      top: 0,
+      side: 0,
+      spot: '',
+    };
+    let drawn: Picture | null = null;
     // Starts a quarter turn round the vertical axis, then tilted slightly towards the viewer.
     let orientation = multiply(rotationX(restingTilt), rotationY(startTurn));
     // Current turning speed and the direction the cube drifts in when left alone.
@@ -80,6 +89,21 @@ export function useCubeMotion(
       palette = readCubePalette(canvas);
     };
 
+    // The browser may drop a canvas's contents to free memory; draw it again when it is back.
+    const redraw = () => {
+      drawn = null;
+    };
+
+    // Writes only changes, so a cube at rest does not make the browser restyle every frame.
+    let shown = '';
+    const moveFrame = (transform: string, side: string) => {
+      if (shown === transform + side) return;
+      shown = transform + side;
+      frame.style.transform = transform;
+      frame.style.width = side;
+      frame.style.height = side;
+    };
+
     const tick = (now: number) => {
       const seconds = last ? Math.min(now - last, 100) / 1000 : 0;
       last = now;
@@ -92,13 +116,14 @@ export function useCubeMotion(
       const viewport = window.innerHeight;
       const anchors = readAnchors();
       const next = pickAnchor(anchors, viewport, minSide);
-      let snap = reducedMotion || !place.spot;
-      if (next && next.name !== place.spot) {
+      const from = place.spot;
+      let snap = reducedMotion || !from;
+      if (next && next.name !== from) {
         const cubeSeen = isOnScreen({ top: place.top - scroll, height: place.side }, viewport);
         const { top, side } = fitSquare(next.box, maxSide);
         // Its centre has to be in view, so the cube is seen landing and not only passing by.
         const targetSeen = isOnScreen({ top: top + side / 2, height: 1 }, viewport);
-        const move = snap ? 'jump' : pickMove(place.spot, next.name, cubeSeen, targetSeen);
+        const move = snap || !from ? 'jump' : pickMove(from, next.name, cubeSeen, targetSeen);
         if (move !== 'wait') place.spot = next.name;
         if (move === 'jump') snap = true;
         if (move === 'glide') {
@@ -115,18 +140,13 @@ export function useCubeMotion(
         place.top = snap ? targetTop : approach(place.top, targetTop, 7, seconds);
         place.side = snap ? target.side : approach(place.side, target.side, 7, seconds);
       }
-      frame.style.transform = `translate(${place.left}px, ${place.top}px)`;
-      frame.style.width = `${place.side}px`;
-      frame.style.height = `${place.side}px`;
+      moveFrame(`translate(${place.left}px, ${place.top}px)`, `${place.side}px`);
       // A different attribute from the spots', so the frame never counts itself as a spot.
       if (frame.dataset.cubeAt !== place.spot) {
         frame.dataset.cubeAt = place.spot;
         // Spots may set their own colours in CSS, so read them again on arrival.
         palette = readCubePalette(canvas);
       }
-
-      // How dense: thins out towards the bottom of the page.
-      const faces = pageBlock.facesAt(pageDensity());
 
       // How it turns: follow the drag, then coast and settle into a slow drift.
       const { pending, push } = control;
@@ -165,23 +185,23 @@ export function useCubeMotion(
         place.side > 0 &&
         isOnScreen({ top: place.top - scroll, height: place.side }, window.innerHeight);
       if (visible) {
+        // How dense: thins out towards the bottom of the page.
+        const faces = pageBlock.facesAt(pageDensity());
         // The buffer matches the shown size at the screen's density, so the browser never
         // scales the drawing; it is drawn in a `maxSide` square scaled to fit the buffer.
         const pixels = canvasPixels(place.side, window.devicePixelRatio || 1);
-        if (canvas.width !== pixels) {
-          canvas.width = pixels;
-          canvas.height = pixels;
+        const leaning = multiply(rotationX(lean.tilt), multiply(rotationY(lean.spin), orientation));
+        const lineWidth = Math.min(0.75 * (maxSide / Math.max(place.side, 1)), 3);
+        const picture = { orientation: leaning, faces, palette, pixels, lineWidth };
+        if (!samePicture(drawn, picture)) {
+          drawn = picture;
+          if (canvas.width !== pixels) {
+            canvas.width = pixels;
+            canvas.height = pixels;
+          }
+          context.setTransform(pixels / maxSide, 0, 0, pixels / maxSide, 0, 0);
+          drawCubes(context, faces, leaning, palette, maxSide, pageBlock.extent, lineWidth);
         }
-        context.setTransform(pixels / maxSide, 0, 0, pixels / maxSide, 0, 0);
-        drawCubes(
-          context,
-          faces,
-          multiply(rotationX(lean.tilt), multiply(rotationY(lean.spin), orientation)),
-          palette,
-          maxSide,
-          pageBlock.extent,
-          Math.min(0.75 * (maxSide / Math.max(place.side, 1)), 3),
-        );
       }
       request = requestAnimationFrame(tick);
     };
@@ -192,12 +212,14 @@ export function useCubeMotion(
       pointer.tilt = (event.clientY / window.innerHeight - 0.5) * 2 * pointerReach.tilt;
     };
 
+    canvas.addEventListener('contextrestored', redraw);
     window.addEventListener('resize', readPalette);
     if (!reducedMotion) window.addEventListener('pointermove', follow, { passive: true });
     request = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(request);
+      canvas.removeEventListener('contextrestored', redraw);
       window.removeEventListener('resize', readPalette);
       window.removeEventListener('pointermove', follow);
     };

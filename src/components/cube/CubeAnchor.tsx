@@ -1,7 +1,8 @@
+import type { SpotName } from '../../lib/placement/placement';
 import styles from './CubeAnchor.module.css';
 
 type CubeAnchorProps = {
-  name: string;
+  name: SpotName;
   className?: string;
   /** Off while the spot should not hold the cube, such as a collapsed role. */
   active?: boolean;

@@ -12,7 +12,7 @@ export function Contact() {
   const { contact } = site;
   return (
     <section className={styles.contact} id="contact" aria-labelledby="contact-title">
-      <SectionLabel index={5} label="Contact" />
+      <SectionLabel section="contact" />
       <Reveal as="h2" className={styles.heading}>
         <span id="contact-title">{contact.heading}</span>
       </Reveal>

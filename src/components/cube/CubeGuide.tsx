@@ -83,10 +83,13 @@ export function CubeGuide() {
   };
 
   return (
+    // The rule counts `application` as static, but this one takes focus and has its own keys.
+    // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <div
       ref={frameRef}
       className={styles.frame}
-      role="img"
+      // `application` lets the arrow keys through; screen readers keep them on an image.
+      role="application"
       aria-label="Scattered cube. Drag it, or use the arrow keys, to turn it."
       tabIndex={0}
       data-dragging="false"

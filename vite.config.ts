@@ -17,9 +17,11 @@ export default defineConfig({
     ignorePatterns: ['dist/**', 'coverage/**', 'package-lock.json'],
   },
   lint: {
-    plugins: ['react', 'typescript', 'oxc'],
+    plugins: ['react', 'typescript', 'oxc', 'jsx-a11y'],
     jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
     rules: {
+      // The page cube is an `application`: focusable, and turned with the arrow keys.
+      'jsx-a11y/no-noninteractive-tabindex': ['error', { roles: ['application'] }],
       'react/rules-of-hooks': 'error',
       'react/only-export-components': ['warn', { allowConstantExport: true }],
       'vite-plus/prefer-vite-plus-imports': 'error',

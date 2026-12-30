@@ -126,4 +126,11 @@
   .text {
     font-weight: 500;
   }
+
+  /* The page stays put behind the open menu; the kept gutter stops it shifting sideways where
+     scrollbars take up room. */
+  html:has(.header[data-menu-open='true']) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
 }

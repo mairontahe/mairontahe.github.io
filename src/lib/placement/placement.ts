@@ -7,8 +7,11 @@ export type Box = {
   height: number;
 };
 
+/** The page's cube spots; `role-0` and so on are the opening screen's disciplines. */
+export type SpotName = 'hero' | 'about' | 'experience' | 'contact' | `role-${number}`;
+
 export type Anchor = {
-  name: string;
+  name: SpotName;
   box: Box;
   /** Top of the page section the spot belongs to, relative to the viewport like `box`. */
   sectionTop: number;
@@ -68,8 +71,8 @@ export function pickAnchor(
  * waiting until it is off screen.
  */
 export function pickMove(
-  from: string,
-  to: string,
+  from: SpotName,
+  to: SpotName,
   cubeSeen: boolean,
   targetSeen: boolean,
 ): 'glide' | 'jump' | 'wait' {

@@ -22,3 +22,16 @@ export function landingTop({ natural, contentTop, endBottom, viewport, header, g
   if (needed <= natural) return natural;
   return needed <= contentTop - header - gap ? needed : natural;
 }
+
+/** The section a link's `#fragment` names, or nothing when it is empty, malformed or unknown. */
+export function sectionFromHash<Id extends string>(
+  hash: string,
+  ids: readonly Id[],
+): Id | undefined {
+  try {
+    const fragment = decodeURIComponent(hash.replace(/^#/, ''));
+    return ids.find((id) => id === fragment);
+  } catch {
+    return undefined;
+  }
+}

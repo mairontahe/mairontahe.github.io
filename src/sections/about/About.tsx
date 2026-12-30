@@ -17,7 +17,7 @@ export function About() {
   const initials = `${site.name.first[0] ?? ''}${site.name.last[0] ?? ''}`;
   return (
     <section className={styles.about} id="about" aria-labelledby="about-title">
-      <SectionLabel index={1} label="About" />
+      <SectionLabel section="about" />
       <div className={styles.grid}>
         <div className={styles.copy}>
           <h2 className="visually-hidden" id="about-title">

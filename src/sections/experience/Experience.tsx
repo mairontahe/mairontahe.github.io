@@ -12,7 +12,7 @@ export function Experience() {
   return (
     <section className={styles.experience} id="experience" aria-labelledby="experience-title">
       <div className={styles.inner}>
-        <SectionLabel index={3} label="Experience" />
+        <SectionLabel section="experience" />
         <SectionHeading id="experience-title" title="Experience" count={site.experience.length}>
           <CubeAnchor className={styles.slot} name="experience" />
         </SectionHeading>

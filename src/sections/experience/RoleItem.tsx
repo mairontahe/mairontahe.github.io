@@ -74,25 +74,27 @@ export function RoleItem({ role, index }: RoleItemProps) {
   return (
     <div className={styles.role} data-open={open}>
       <div className={styles.row}>
-        {details ? (
-          <button
-            className={styles.toggle}
-            type="button"
-            aria-expanded={open}
-            aria-controls={panelId}
-            onClick={() => setOpen((value) => !value)}
-          >
-            <RoleSummary role={role} index={index} />
-            <span className={styles.icon}>
-              <PlusMinus open={open} />
+        <h3 className={styles.heading}>
+          {details ? (
+            <button
+              className={styles.toggle}
+              type="button"
+              aria-expanded={open}
+              aria-controls={panelId}
+              onClick={() => setOpen((value) => !value)}
+            >
+              <RoleSummary role={role} index={index} />
+              <span className={styles.icon}>
+                <PlusMinus open={open} />
+              </span>
+            </button>
+          ) : (
+            <span className={styles.toggle}>
+              <RoleSummary role={role} index={index} />
+              <span className={styles.iconSpace} aria-hidden="true" />
             </span>
-          </button>
-        ) : (
-          <div className={styles.toggle}>
-            <RoleSummary role={role} index={index} />
-            <span className={styles.iconSpace} aria-hidden="true" />
-          </div>
-        )}
+          )}
+        </h3>
         {role.url ? (
           <a className={styles.arrow} href={role.url} target="_blank" rel="noreferrer">
             <ArrowUpRight />
@@ -103,11 +105,11 @@ export function RoleItem({ role, index }: RoleItemProps) {
         )}
       </div>
       {details ? (
-        <div className={styles.panel} id={panelId} role="region" aria-label={role.title}>
+        <section className={styles.panel} id={panelId} aria-label={role.title}>
           <div className={styles.panelInner}>
             <RoleDetailsPanel details={details} />
           </div>
-        </div>
+        </section>
       ) : null}
     </div>
   );

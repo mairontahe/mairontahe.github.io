@@ -15,7 +15,10 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <p className={styles.name} aria-label={`${site.name.first} ${site.name.last}`}>
+      <p className={styles.name}>
+        <span className="visually-hidden">
+          {site.name.first} {site.name.last}
+        </span>
         <span aria-hidden="true">{site.name.first}</span>
         <span aria-hidden="true">{site.name.last}</span>
       </p>

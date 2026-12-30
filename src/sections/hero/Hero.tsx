@@ -62,36 +62,33 @@ export function Hero() {
           const panelId = `role-${index}`;
           return (
             <li className={styles.role} key={discipline.title} data-open={open}>
-              <button
-                className={styles.toggle}
-                type="button"
-                aria-expanded={open}
-                aria-controls={panelId}
-                onClick={() => toggleRole(index)}
-              >
-                <Reveal
-                  as="span"
-                  className={styles.title}
-                  variant="mask"
-                  delay={0.35 + index * 0.12}
+              <h2 className={styles.heading}>
+                <button
+                  className={styles.toggle}
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={panelId}
+                  onClick={() => toggleRole(index)}
                 >
-                  {discipline.title}
-                </Reveal>
-                <CubeAnchor className={styles.slot} name={`role-${index}`} active={open} focus />
-                <span className={styles.icon}>
-                  <PlusMinus open={open} />
-                </span>
-              </button>
-              <div
-                className={styles.panel}
-                id={panelId}
-                role="region"
-                aria-label={discipline.title}
-              >
+                  <Reveal
+                    as="span"
+                    className={styles.title}
+                    variant="mask"
+                    delay={0.35 + index * 0.12}
+                  >
+                    {discipline.title}
+                  </Reveal>
+                  <CubeAnchor className={styles.slot} name={`role-${index}`} active={open} focus />
+                  <span className={styles.icon}>
+                    <PlusMinus open={open} />
+                  </span>
+                </button>
+              </h2>
+              <section className={styles.panel} id={panelId} aria-label={discipline.title}>
                 <div className={styles.panelInner}>
                   <p className={styles.summary}>{discipline.summary}</p>
                 </div>
-              </div>
+              </section>
             </li>
           );
         })}

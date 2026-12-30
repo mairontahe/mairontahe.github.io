@@ -1,71 +1,52 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { sections, site } from '../../content/site';
-import { landingTop } from '../../lib/navigation/landing';
 import { useActiveSection } from '../../lib/navigation/useActiveSection';
+import { adjustedLanding, phoneQuery, useHashLanding } from '../../lib/navigation/useHashLanding';
 import { MiniCube } from './MiniCube';
 import styles from './SectionNav.module.css';
 
 const sectionIds = sections.map((section) => section.id);
 
-/**
- * Sections may mark a row, such as About's key facts, with `data-landing-end`. On wide screens a
- * link to the section scrolls a little further when that brings the row into view.
- */
-/** Distance from the top of the page, ignoring transforms such as a reveal's slide-in offset. */
-function pageTop(element: HTMLElement) {
-  let top = 0;
-  for (
-    let node: HTMLElement | null = element;
-    node;
-    node = node.offsetParent as HTMLElement | null
-  ) {
-    top += node.offsetTop;
-  }
-  return top;
-}
-
 function landOnSection(event: MouseEvent<HTMLAnchorElement>, id: string) {
-  const section = document.getElementById(id);
-  const end = section?.querySelector<HTMLElement>('[data-landing-end]');
-  const label = section?.firstElementChild;
-  if (
-    !section ||
-    !end ||
-    !(label instanceof HTMLElement) ||
-    window.matchMedia('(max-width: 720px)').matches
-  )
-    return;
-  const styles = getComputedStyle(document.documentElement);
-  const header = parseFloat(styles.scrollPaddingTop) || 0;
-  const natural = pageTop(section) - header - parseFloat(getComputedStyle(section).scrollMarginTop);
-  const top = landingTop({
-    natural,
-    contentTop: pageTop(label),
-    endBottom: pageTop(end) + end.offsetHeight,
-    viewport: window.innerHeight,
-    header,
-    gap: 8,
-  });
-  if (top === natural) return;
+  const top = adjustedLanding(id);
+  if (top === undefined) return;
   event.preventDefault();
   window.history.pushState(null, '', `#${id}`);
   window.scrollTo({ top });
 }
 
+type SectionNavProps = {
+  /** Whether the phone menu is open; the page behind it is inert meanwhile. */
+  menuOpen: boolean;
+  onMenuChange: (open: boolean) => void;
+};
+
 /** Fixed header with numbered links to each section; a full-screen menu on narrow screens. */
-export function SectionNav() {
+export function SectionNav({ menuOpen, onMenuChange }: SectionNavProps) {
+  useHashLanding(sectionIds);
   const active = useActiveSection(sectionIds);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [spins, setSpins] = useState(0);
 
   useEffect(() => {
     if (!menuOpen) return;
     const close = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false);
+      if (event.key !== 'Escape') return;
+      onMenuChange(false);
+      menuButtonRef.current?.focus();
+    };
+    // Wider windows show the links in the header instead, with no menu to close.
+    const phone = window.matchMedia(phoneQuery);
+    const closeWhenWide = () => {
+      if (!phone.matches) onMenuChange(false);
     };
     window.addEventListener('keydown', close);
-    return () => window.removeEventListener('keydown', close);
-  }, [menuOpen]);
+    phone.addEventListener('change', closeWhenWide);
+    return () => {
+      window.removeEventListener('keydown', close);
+      phone.removeEventListener('change', closeWhenWide);
+    };
+  }, [menuOpen, onMenuChange]);
 
   return (
     <header className={styles.header} data-menu-open={menuOpen}>
@@ -73,7 +54,7 @@ export function SectionNav() {
         className={styles.mark}
         href="#top"
         onClick={() => {
-          setMenuOpen(false);
+          onMenuChange(false);
           setSpins((count) => count + 1);
         }}
       >
@@ -83,11 +64,12 @@ export function SectionNav() {
         </span>
       </a>
       <button
+        ref={menuButtonRef}
         className={styles.menuButton}
         type="button"
         aria-expanded={menuOpen}
         aria-controls="section-menu"
-        onClick={() => setMenuOpen((open) => !open)}
+        onClick={() => onMenuChange(!menuOpen)}
       >
         {menuOpen ? 'Close' : 'Menu'}
       </button>
@@ -102,7 +84,7 @@ export function SectionNav() {
                   href={`#${section.id}`}
                   aria-current={active === section.id ? 'location' : undefined}
                   onClick={(event) => {
-                    setMenuOpen(false);
+                    onMenuChange(false);
                     landOnSection(event, section.id);
                   }}
                 >

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { usePrefersReducedMotion } from '../../lib/motion/usePrefersReducedMotion';
 import { approach } from '../../lib/placement/placement';
+import { samePicture, type Picture } from '../../lib/redraw/redraw';
 import { drawCubes, maxPixelRatio, readCubePalette } from '../../lib/voxels/draw';
 import { rotationX, turnBy } from '../../lib/voxels/rotation';
 import { miniBlock } from '../cube/cubeShape';
@@ -35,6 +36,7 @@ export function MiniCube({ spins }: MiniCubeProps) {
 
     let palette = readCubePalette(canvas);
     let size = 0;
+    let drawn: Picture | null = null;
     let orientation = rotationX(0.12);
     const velocity = { across: idleSpeed, down: 0 };
     let request = 0;
@@ -47,6 +49,8 @@ export function MiniCube({ spins }: MiniCubeProps) {
       canvas.width = Math.round(size * ratio);
       canvas.height = Math.round(size * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      // Sizing the buffer clears it.
+      drawn = null;
     };
 
     const tick = (now: number) => {
@@ -70,16 +74,23 @@ export function MiniCube({ spins }: MiniCubeProps) {
       orientation = turnBy(orientation, velocity.across * seconds, velocity.down * seconds);
       if (size > 0) {
         const faces = miniBlock.facesAt(1);
-        drawCubes(context, faces, orientation, palette, size, miniBlock.extent, 0.5);
+        const picture = { orientation, faces, palette, pixels: canvas.width, lineWidth: 0.5 };
+        if (!samePicture(drawn, picture)) {
+          drawn = picture;
+          drawCubes(context, faces, orientation, palette, size, miniBlock.extent, 0.5);
+        }
       }
       request = requestAnimationFrame(tick);
     };
 
     sizeBuffer();
+    // The browser may drop a canvas's contents to free memory; set it up again when it is back.
+    canvas.addEventListener('contextrestored', sizeBuffer);
     window.addEventListener('resize', sizeBuffer);
     request = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(request);
+      canvas.removeEventListener('contextrestored', sizeBuffer);
       window.removeEventListener('resize', sizeBuffer);
     };
   }, [reducedMotion]);

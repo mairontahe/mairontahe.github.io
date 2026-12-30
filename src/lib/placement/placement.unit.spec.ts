@@ -9,10 +9,11 @@ import {
   pickAnchor,
   pickMove,
   type Anchor,
+  type SpotName,
 } from './placement';
 
 const anchor = (
-  name: string,
+  name: SpotName,
   top: number,
   size = 200,
   focus = false,
@@ -84,16 +85,16 @@ describe('pickAnchor', () => {
   });
 
   it('moves into a visible focus spot', () => {
-    expect(pickAnchor([...page, anchor('role', 600, 120, true)], 1000, 48)?.name).toBe('role');
+    expect(pickAnchor([...page, anchor('role-0', 600, 120, true)], 1000, 48)?.name).toBe('role-0');
   });
 
   it('ignores a focus spot that is off screen', () => {
-    expect(pickAnchor([...page, anchor('role', -400, 120, true)], 1000, 48)?.name).toBe('hero');
+    expect(pickAnchor([...page, anchor('role-0', -400, 120, true)], 1000, 48)?.name).toBe('hero');
   });
 
   it('skips spots too small for the cube', () => {
-    expect(pickAnchor([...page, anchor('role', 600, 30, true)], 1000, 48)?.name).toBe('hero');
-    expect(pickAnchor([anchor('tiny', 0, 20)], 1000, 48)).toBeUndefined();
+    expect(pickAnchor([...page, anchor('role-0', 600, 30, true)], 1000, 48)?.name).toBe('hero');
+    expect(pickAnchor([anchor('hero', 0, 20)], 1000, 48)).toBeUndefined();
   });
 });
 

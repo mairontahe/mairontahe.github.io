@@ -72,6 +72,11 @@
   padding: 0 var(--gutter) clamp(32px, 4vw, 48px) calc(var(--gutter) + 48px + var(--row-gap));
 }
 
+/* A heading for screen readers only: the row inside keeps the look of plain text. */
+.heading {
+  font: inherit;
+}
+
 .highlight {
   display: flex;
   gap: 12px;

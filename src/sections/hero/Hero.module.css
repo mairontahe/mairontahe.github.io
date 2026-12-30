@@ -8,6 +8,11 @@
   justify-content: flex-end;
 }
 
+/* A heading for screen readers only: the row inside keeps the look of plain text. */
+.heading {
+  font: inherit;
+}
+
 .hero {
   position: relative;
   isolation: isolate;

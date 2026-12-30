@@ -21,7 +21,7 @@ export type Role = {
   duration: string;
   location?: string;
   summary?: string;
-  /** Shown when the role's row is opened. Search for "Placeholder" to find text still to write. */
+  /** Shown when the role's row is opened. */
   details?: RoleDetails;
 };
 
@@ -44,11 +44,6 @@ export type Certificate = {
   credentialId?: string;
   /** Where the certificate can be verified. Rows with one show a "Verify" link. */
   url?: string;
-};
-
-export type Section = {
-  id: string;
-  label: string;
 };
 
 export type SiteContent = {
@@ -91,14 +86,17 @@ export type SiteContent = {
 /** The year shown in copyright notices, read once when the page loads. */
 export const copyrightYear = new Date().getFullYear();
 
-export const sections: Section[] = [
+/** The page's sections in order; a section's place here is the number shown beside its label. */
+export const sections = [
   { id: 'top', label: 'Top' },
   { id: 'about', label: 'About' },
   { id: 'stats', label: 'Stats' },
   { id: 'experience', label: 'Experience' },
   { id: 'certificates', label: 'Certificates' },
   { id: 'contact', label: 'Contact' },
-];
+] as const;
+
+export type SectionId = (typeof sections)[number]['id'];
 
 const linkedIn = 'https://www.linkedin.com/in/mairon-tahe/';
 

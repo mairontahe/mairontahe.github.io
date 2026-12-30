@@ -27,7 +27,7 @@ export function Stats() {
   const { ref, inView } = useInView<HTMLUListElement>(0.3);
   return (
     <section className={styles.stats} id="stats" aria-labelledby="stats-title">
-      <SectionLabel index={2} label="Stats" inverse />
+      <SectionLabel section="stats" inverse />
       <SectionHeading id="stats-title" title="Stats" inverse />
       <ul className={styles.list} ref={ref} data-visible={inView}>
         {site.stats.map((stat) => (

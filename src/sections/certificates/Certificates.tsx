@@ -9,7 +9,7 @@ import styles from './Certificates.module.css';
 export function Certificates() {
   return (
     <section className={styles.certificates} id="certificates" aria-labelledby="certificates-title">
-      <SectionLabel index={4} label="Certificates" />
+      <SectionLabel section="certificates" />
       <SectionHeading
         id="certificates-title"
         title="Certificates"

@@ -31,9 +31,9 @@ export function CopyText({ text, value = text }: CopyTextProps) {
         {text}
         <span className="visually-hidden">(copy to clipboard)</span>
       </button>
-      <span className={styles.notice} role="status" data-visible={copied}>
+      <output className={styles.notice} data-visible={copied}>
         {copied ? 'Copied' : ''}
-      </span>
+      </output>
     </span>
   );
 }
