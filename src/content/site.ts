@@ -77,7 +77,7 @@ export type SiteContent = {
     action: string;
     url: string;
     email: string;
-    /** A CV in `public/`, linked under the email and in the footer. Omit to hide both links. */
+    /** A CV in `public/`, linked in About, under the email and in the footer. Omit to hide the links. */
     resume?: { label: string; url: string };
   };
   socials: { label: string; url: string }[];

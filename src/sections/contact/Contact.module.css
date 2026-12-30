@@ -5,35 +5,9 @@
   gap: 24px 40px;
 }
 
-/* The email and the CV download: one link each, text and icon, underlined like the footer links. */
-.address {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  gap: 9.6px;
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
-  transition: color 0.25s var(--ease-out);
-}
-
-.address svg {
-  width: 18.4px;
-  color: var(--color-ink);
-}
-
-.address:focus-visible,
-.address:hover {
-  color: var(--color-accent);
-}
-
 .addresses {
   display: grid;
   gap: 6.4px;
-  color: var(--color-ink-soft);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
 }
 
 .button {

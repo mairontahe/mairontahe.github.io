@@ -1,0 +1,19 @@
+.thumb {
+  display: block;
+  border-radius: inherit;
+  background: var(--color-accent);
+}
+
+.track {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 4px;
+  border-radius: var(--radius);
+  background: var(--color-line);
+  /* Touches on the bar scroll the text under it. */
+  pointer-events: none;
+}
+
+.track[hidden] {
+  display: none;
+}

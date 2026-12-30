@@ -35,6 +35,17 @@ export function fitSquare(box: Box, maxSide: number): Square {
   };
 }
 
+/** Whether the cube is still visibly on its way: more than a pixel off its target. */
+export function isGliding(current: Square, target: Square): boolean {
+  return (
+    Math.max(
+      Math.abs(current.left - target.left),
+      Math.abs(current.top - target.top),
+      Math.abs(current.side - target.side),
+    ) > 1
+  );
+}
+
 /** Whether any part of the box is inside the viewport vertically. */
 export function isOnScreen({ top, height }: Pick<Box, 'top' | 'height'>, viewportHeight: number) {
   return top < viewportHeight && top + height > 0;

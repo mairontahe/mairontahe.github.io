@@ -3,6 +3,7 @@ import { usePrefersReducedMotion } from '../../lib/motion/usePrefersReducedMotio
 import {
   approach,
   fitSquare,
+  isGliding,
   isOnScreen,
   nearestEdge,
   pickAnchor,
@@ -73,7 +74,12 @@ export function useCubeMotion(
       side: 0,
       spot: '',
     };
+    // Side of the spot the cube is in or gliding to. The frame and its buffer take this size at once
+    // and the glide only scales them, so moving costs no layout or new buffers.
+    let fullSide = 0;
     let drawn: Picture | null = null;
+    // Whether the picture for the current glide is already drawn.
+    let held = false;
     // Starts a quarter turn round the vertical axis, then tilted slightly towards the viewer.
     let orientation = multiply(rotationX(restingTilt), rotationY(startTurn));
     // Current turning speed and the direction the cube drifts in when left alone.
@@ -92,6 +98,7 @@ export function useCubeMotion(
     // The browser may drop a canvas's contents to free memory; draw it again when it is back.
     const redraw = () => {
       drawn = null;
+      held = false;
     };
 
     // Writes only changes, so a cube at rest does not make the browser restyle every frame.
@@ -133,14 +140,18 @@ export function useCubeMotion(
       const anchor = anchors.find(
         ({ name, box }) => name === place.spot && Math.min(box.width, box.height) >= minSide,
       );
+      let gliding = false;
       if (anchor) {
         const target = fitSquare(anchor.box, maxSide);
         const targetTop = target.top + scroll;
+        fullSide = target.side;
         place.left = snap ? target.left : approach(place.left, target.left, 7, seconds);
         place.top = snap ? targetTop : approach(place.top, targetTop, 7, seconds);
         place.side = snap ? target.side : approach(place.side, target.side, 7, seconds);
+        gliding = isGliding(place, { ...target, top: targetTop });
       }
-      moveFrame(`translate(${place.left}px, ${place.top}px)`, `${place.side}px`);
+      const scale = fullSide > 0 ? place.side / fullSide : 1;
+      moveFrame(`translate(${place.left}px, ${place.top}px) scale(${scale})`, `${fullSide}px`);
       // A different attribute from the spots', so the frame never counts itself as a spot.
       if (frame.dataset.cubeAt !== place.spot) {
         frame.dataset.cubeAt = place.spot;
@@ -148,15 +159,25 @@ export function useCubeMotion(
         palette = readCubePalette(canvas);
       }
 
-      // How it turns: follow the drag, then coast and settle into a slow drift.
+      // Redrawing every cube is too slow for phones to do on each frame of a glide, so the glide moves
+      // one finished picture and the slow turn resumes on landing. Faster turning keeps drawing.
       const { pending, push } = control;
+      const calm =
+        !control.dragging &&
+        push.across === 0 &&
+        push.down === 0 &&
+        Math.hypot(velocity.across, velocity.down) < idleSpeed * 2;
+      const still = gliding && calm;
+      if (!still) held = false;
+
+      // How it turns: follow the drag, then coast and settle into a slow drift.
       if (control.dragging) {
         orientation = turnBy(orientation, pending.across, pending.down);
         if (seconds > 0) {
           velocity.across = approach(velocity.across, pending.across / seconds, 20, seconds);
           velocity.down = approach(velocity.down, pending.down / seconds, 20, seconds);
         }
-      } else {
+      } else if (!still) {
         velocity.across += push.across;
         velocity.down += push.down;
         const speed = Math.hypot(velocity.across, velocity.down);
@@ -178,20 +199,23 @@ export function useCubeMotion(
       push.across = 0;
       push.down = 0;
 
-      lean.spin = approach(lean.spin, pointer.spin, 3, seconds);
-      lean.tilt = approach(lean.tilt, pointer.tilt, 3, seconds);
+      if (!still) {
+        lean.spin = approach(lean.spin, pointer.spin, 3, seconds);
+        lean.tilt = approach(lean.tilt, pointer.tilt, 3, seconds);
+      }
 
       const visible =
         place.side > 0 &&
         isOnScreen({ top: place.top - scroll, height: place.side }, window.innerHeight);
-      if (visible) {
+      if (visible && !held) {
+        held = still;
         // How dense: thins out towards the bottom of the page.
         const faces = pageBlock.facesAt(pageDensity());
-        // The buffer matches the shown size at the screen's density, so the browser never
-        // scales the drawing; it is drawn in a `maxSide` square scaled to fit the buffer.
-        const pixels = canvasPixels(place.side, window.devicePixelRatio || 1);
+        // The buffer matches the settled size at the screen's density, so the browser only scales
+        // the drawing during a glide; it is drawn in a `maxSide` square scaled to fit the buffer.
+        const pixels = canvasPixels(fullSide, window.devicePixelRatio || 1);
         const leaning = multiply(rotationX(lean.tilt), multiply(rotationY(lean.spin), orientation));
-        const lineWidth = Math.min(0.75 * (maxSide / Math.max(place.side, 1)), 3);
+        const lineWidth = Math.min(0.75 * (maxSide / Math.max(fullSide, 1)), 3);
         const picture = { orientation: leaning, faces, palette, pixels, lineWidth };
         if (!samePicture(drawn, picture)) {
           drawn = picture;

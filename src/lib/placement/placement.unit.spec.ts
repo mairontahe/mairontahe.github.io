@@ -4,6 +4,7 @@ import {
   densityForScroll,
   densityRange,
   fitSquare,
+  isGliding,
   isOnScreen,
   nearestEdge,
   pickAnchor,
@@ -40,6 +41,21 @@ describe('fitSquare', () => {
 
   it('gives an empty square for an empty box', () => {
     expect(fitSquare({ left: 0, top: 0, width: 0, height: 40 }, 300).side).toBe(0);
+  });
+});
+
+describe('isGliding', () => {
+  const target = { left: 200, top: 1900, side: 144 };
+
+  it('is on its way while its position or size is off', () => {
+    expect(isGliding({ ...target, top: 1400 }, target)).toBe(true);
+    expect(isGliding({ ...target, left: 197 }, target)).toBe(true);
+    expect(isGliding({ ...target, side: 192 }, target)).toBe(true);
+  });
+
+  it('has landed once within a pixel', () => {
+    expect(isGliding(target, target)).toBe(false);
+    expect(isGliding({ left: 200.4, top: 1899.5, side: 143.8 }, target)).toBe(false);
   });
 });
 

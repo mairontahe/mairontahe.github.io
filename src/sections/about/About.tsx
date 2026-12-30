@@ -1,7 +1,11 @@
+import { useRef } from 'react';
 import { CubeAnchor } from '../../components/cube/CubeAnchor';
 import { Diamond } from '../../components/decor/Decor';
 import { Emphasis } from '../../components/emphasis/Emphasis';
+import { IconLink } from '../../components/icon-link/IconLink';
+import { Download } from '../../components/icons/Icons';
 import { Reveal } from '../../components/reveal/Reveal';
+import { Scrollbar } from '../../components/scrollbar/Scrollbar';
 import { SectionLabel } from '../../components/section-label/SectionLabel';
 import { site } from '../../content/site';
 import { splitEmphasis } from '../../lib/emphasis/emphasis';
@@ -15,6 +19,8 @@ export function About() {
     factor: 0.12,
     media: '(max-width: 860px)',
   });
+  const { resume } = site.contact;
+  const bodyRef = useRef<HTMLDivElement>(null);
   const initials = `${site.name.first[0] ?? ''}${site.name.last[0] ?? ''}`;
   return (
     <section className={styles.about} id="about" aria-labelledby="about-title" tabIndex={-1}>
@@ -28,14 +34,21 @@ export function About() {
             {site.bio.lead}
           </Reveal>
           <div className={styles.bodyRow}>
-            <Reveal className={styles.body} delay={0.1}>
-              {site.bio.body.map((paragraph) => (
-                <p key={paragraph}>
-                  {splitEmphasis(paragraph).map((part) =>
-                    part.emphasised ? <Emphasis key={part.text}>{part.text}</Emphasis> : part.text,
-                  )}
-                </p>
-              ))}
+            <Reveal className={styles.bodyFrame} delay={0.1}>
+              <div ref={bodyRef} className={styles.body}>
+                {site.bio.body.map((paragraph) => (
+                  <p key={paragraph}>
+                    {splitEmphasis(paragraph).map((part) =>
+                      part.emphasised ? (
+                        <Emphasis key={part.text}>{part.text}</Emphasis>
+                      ) : (
+                        part.text
+                      ),
+                    )}
+                  </p>
+                ))}
+              </div>
+              <Scrollbar target={bodyRef} />
             </Reveal>
             <CubeAnchor className={styles.slot} name="about" />
           </div>
@@ -50,6 +63,9 @@ export function About() {
                 <p>{group.areas.join(', ')}</p>
               </div>
             ))}
+            {resume && (
+              <IconLink href={resume.url} label={resume.label} icon={<Download />} download />
+            )}
           </Reveal>
         </div>
         <Reveal as="figure" className={styles.card} delay={0.2}>

@@ -23,6 +23,7 @@
   border-radius: var(--radius);
   cursor: grab;
   touch-action: none;
+  transform-origin: 0 0;
   user-select: none;
   will-change: transform;
 }

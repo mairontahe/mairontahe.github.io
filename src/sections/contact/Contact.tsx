@@ -1,5 +1,6 @@
 import { CubeAnchor } from '../../components/cube/CubeAnchor';
 import { Wave } from '../../components/decor/Decor';
+import { IconLink } from '../../components/icon-link/IconLink';
 import { ArrowUpRight, Download, Mail } from '../../components/icons/Icons';
 import { Reveal } from '../../components/reveal/Reveal';
 import { SectionLabel } from '../../components/section-label/SectionLabel';
@@ -23,15 +24,14 @@ export function Contact() {
           <span className="visually-hidden">(opens in a new tab)</span>
         </a>
         <span className={styles.addresses}>
-          <a className={styles.address} href={`mailto:${contact.email}`}>
-            <span>{contact.email}</span>
-            <Mail />
-          </a>
+          <IconLink href={`mailto:${contact.email}`} label={contact.email} icon={<Mail />} />
           {contact.resume && (
-            <a className={styles.address} href={contact.resume.url} download>
-              <span>{contact.resume.label}</span>
-              <Download />
-            </a>
+            <IconLink
+              href={contact.resume.url}
+              label={contact.resume.label}
+              icon={<Download />}
+              download
+            />
           )}
         </span>
         <CubeAnchor className={styles.slot} name="contact" />

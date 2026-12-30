@@ -1,0 +1,23 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 9.6px;
+  color: var(--color-ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: color 0.25s var(--ease-out);
+}
+
+.link svg {
+  width: 18.4px;
+  color: var(--color-ink);
+}
+
+.link:focus-visible,
+.link:hover {
+  color: var(--color-accent);
+}
