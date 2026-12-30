@@ -19,6 +19,8 @@
   color: var(--color-ink-soft);
   font-size: clamp(1rem, 1.3vw, 1.15rem);
   line-height: 1.5;
+  /* Keeps the line breaks written in the content. */
+  white-space: pre-line;
 }
 
 .bodyFrame {
