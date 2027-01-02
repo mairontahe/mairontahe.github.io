@@ -22,6 +22,8 @@ export default defineConfig({
     rules: {
       // The page cube is an `application`: focusable, and turned with the arrow keys.
       'jsx-a11y/no-noninteractive-tabindex': ['error', { roles: ['application'] }],
+      // The menu links' text sits inside the spans that animate it, four levels down.
+      'jsx-a11y/control-has-associated-label': ['warn', { depth: 4 }],
       'react/rules-of-hooks': 'error',
       'react/only-export-components': ['warn', { allowConstantExport: true }],
       'vite-plus/prefer-vite-plus-imports': 'error',
