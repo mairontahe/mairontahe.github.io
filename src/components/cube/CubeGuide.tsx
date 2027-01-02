@@ -88,7 +88,7 @@ export function CubeGuide() {
     <div
       ref={frameRef}
       className={styles.frame}
-      // `application` lets the arrow keys through; screen readers keep them on an image.
+      // `application` makes screen readers pass the arrow keys to the cube instead of reading with them.
       role="application"
       aria-label="Scattered cube. Drag it, or use the arrow keys, to turn it."
       tabIndex={0}

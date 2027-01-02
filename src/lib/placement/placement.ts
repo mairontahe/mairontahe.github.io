@@ -52,12 +52,11 @@ export function isOnScreen({ top, height }: Pick<Box, 'top' | 'height'>, viewpor
 }
 
 /**
- * The spot the cube should move to. `anchors` are in document order and `box` values are relative
- * to the viewport. A visible focus spot wins. Otherwise the cube prefers spots on screen: the last
- * one past the reading line, or the first one coming up, so it follows the reader down the page.
- * With no spot on screen it belongs to the last section entered, so scrolling up it keeps its spot
- * until that whole section has left the bottom of the screen. Spots smaller than `minSide` are
- * skipped, so a cramped layout keeps the cube where it was.
+ * The spot the cube should move to. `anchors` are in document order, boxes relative to the
+ * viewport. Spots smaller than `minSide` are skipped. In order of preference: a visible focus spot;
+ * the last on-screen spot above the reading line, or else the first one on screen; with none on
+ * screen, the spot of the last section entered, so scrolling up keeps it until that section has
+ * left the bottom of the screen.
  */
 export function pickAnchor(
   anchors: Anchor[],
@@ -78,8 +77,8 @@ export function pickAnchor(
 
 /**
  * How the cube changes spot. Down the page, and both ways between the opening screen and About, it
- * glides, waiting until there is something to see. Back up from Experience or Contact it jumps,
- * waiting until it is off screen.
+ * glides once the cube or its target is on screen. Back up from Experience or Contact it jumps once
+ * the cube is off screen.
  */
 export function pickMove(
   from: SpotName,

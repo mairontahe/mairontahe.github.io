@@ -6,9 +6,8 @@
 }
 
 .frame {
-  /* Near-black block: faces shade from ink on the side away from the light to a dark charcoal
-     facing it, so the three sides stay distinct; dark edges keep the cubes from glowing, and at
-     half opacity they separate the cubes without etching hard lines. */
+  /* Near-black block in three distinct shades, from ink away from the light to charcoal facing it.
+     Half-opacity dark edges separate the cubes without glowing or etching hard lines. */
   --cube-shadow: #0b0d12;
   --cube-lit: #6f757c;
   --cube-accent: #4824ff;

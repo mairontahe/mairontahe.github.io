@@ -1,7 +1,6 @@
-// A block of small cubes where each position is filled at random, after the "Scattered Cube
-// Grid" pattern on bookofshapes.com, rebuilt here as real 3D geometry so it can turn. As there,
-// `density` is the share of positions that hold a cube: 1 is a solid block, low values leave
-// a sparse, floating arrangement. No pattern files from that site are used.
+// A block of randomly filled cube positions, after the "Scattered Cube Grid" pattern on
+// bookofshapes.com, rebuilt as 3D geometry so it can turn (no files from that site are used).
+// `density` is the share of positions filled: 1 is solid, low values leave scattered cubes.
 
 export type Vec3 = [number, number, number];
 

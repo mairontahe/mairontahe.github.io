@@ -183,10 +183,9 @@
   }
 
   /*
-   * Spare photo above and below the frame for the scroll parallax (useParallax): a tenth of
-   * the frame's height each side. Vertical margins follow the width, and the 4:5 frame is
-   * 1.25 times as tall as it is wide, so a tenth of the height is 12.5% of the width.
-   * The negative z-index keeps the moving photo under the caption's gradient.
+   * Spare photo for the scroll parallax (useParallax): a tenth of the frame's height above and
+   * below. Vertical margins are relative to the width and the 4:5 frame is 1.25 times as tall as
+   * wide, so that is 12.5%. The negative z-index keeps the photo under the caption's gradient.
    */
   .photo {
     position: relative;

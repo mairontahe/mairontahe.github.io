@@ -74,8 +74,8 @@ export function useCubeMotion(
       side: 0,
       spot: '',
     };
-    // Side of the spot the cube is in or gliding to. The frame and its buffer take this size at once
-    // and the glide only scales them, so moving costs no layout or new buffers.
+    // Side of the target spot. The frame and canvas take this size at once and the glide only
+    // scales them, so moving never triggers layout or a new buffer.
     let fullSide = 0;
     let drawn: Picture | null = null;
     // Whether the picture for the current glide is already drawn.
@@ -116,9 +116,9 @@ export function useCubeMotion(
       last = now;
       const control = controlRef.current;
 
-      // Where: the chosen layout spot. Positions are page coordinates and the frame scrolls with the
-      // page, so scrolling alone never moves the cube against its spot. It glides to each stop down
-      // the page and back from About to the opening screen; other ways up happen out of sight.
+      // Where: positions are page coordinates and the frame scrolls with the page, so scrolling never
+      // shifts the cube off its spot. It glides down the page and from About back to the opening
+      // screen; other moves up happen off screen.
       const scroll = window.scrollY;
       const viewport = window.innerHeight;
       const anchors = readAnchors();
@@ -152,15 +152,15 @@ export function useCubeMotion(
       }
       const scale = fullSide > 0 ? place.side / fullSide : 1;
       moveFrame(`translate(${place.left}px, ${place.top}px) scale(${scale})`, `${fullSide}px`);
-      // A different attribute from the spots', so the frame never counts itself as a spot.
+      // Not `data-cube-anchor`, so the frame is never read as a spot itself.
       if (frame.dataset.cubeAt !== place.spot) {
         frame.dataset.cubeAt = place.spot;
         // Spots may set their own colours in CSS, so read them again on arrival.
         palette = readCubePalette(canvas);
       }
 
-      // Redrawing every cube is too slow for phones to do on each frame of a glide, so the glide moves
-      // one finished picture and the slow turn resumes on landing. Faster turning keeps drawing.
+      // Phones cannot redraw every cube on each frame of a glide, so a calm glide moves one finished
+      // picture and the idle turn resumes on landing. Dragging or fast turning keeps redrawing.
       const { pending, push } = control;
       const calm =
         !control.dragging &&
@@ -207,12 +207,14 @@ export function useCubeMotion(
       const visible =
         place.side > 0 &&
         isOnScreen({ top: place.top - scroll, height: place.side }, window.innerHeight);
+      // Density thins towards the bottom of the page. A change redraws even a held glide picture,
+      // so the cube lands already changed.
+      const faces = pageBlock.facesAt(pageDensity());
+      if (held && drawn && faces !== drawn.faces) held = false;
       if (visible && !held) {
         held = still;
-        // How dense: thins out towards the bottom of the page.
-        const faces = pageBlock.facesAt(pageDensity());
-        // The buffer matches the settled size at the screen's density, so the browser only scales
-        // the drawing during a glide; it is drawn in a `maxSide` square scaled to fit the buffer.
+        // The buffer is sized for the landing size at the screen's pixel density; drawing happens in
+        // a `maxSide` square scaled to fit it.
         const pixels = canvasPixels(fullSide, window.devicePixelRatio || 1);
         const leaning = multiply(rotationX(lean.tilt), multiply(rotationY(lean.spin), orientation));
         const lineWidth = Math.min(0.75 * (maxSide / Math.max(fullSide, 1)), 3);

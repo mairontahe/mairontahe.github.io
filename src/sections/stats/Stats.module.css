@@ -44,8 +44,7 @@
 }
 
 .stats {
-  /* Above the page cube's layer (5), so the cube passes behind the dark panel; below the
-     header (10). */
+  /* Between the page cube (5), which passes behind the panel, and the header (10). */
   position: relative;
   z-index: 6;
   margin-inline: clamp(8px, 1.5vw, 20px);

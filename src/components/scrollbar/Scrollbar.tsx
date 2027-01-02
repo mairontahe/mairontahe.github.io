@@ -8,9 +8,9 @@ type ScrollbarProps = {
 };
 
 /**
- * An always-visible scroll position bar: phones hide their own scrollbars until the content moves.
- * Shown only while the target has something to scroll. It is not a control; the target scrolls
- * as usual, so assistive technology ignores the bar.
+ * An always-visible scroll indicator, since phones hide their scrollbars until the content moves.
+ * Shown only while the target overflows. It is not a control (the target scrolls as usual), so it
+ * is hidden from assistive technology.
  */
 export function Scrollbar({ target }: ScrollbarProps) {
   const trackRef = useRef<HTMLSpanElement>(null);

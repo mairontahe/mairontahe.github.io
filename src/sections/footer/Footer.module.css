@@ -28,8 +28,8 @@
   color: var(--color-signal);
 }
 
-/* At least one screen tall and padded past the fixed header, so at the bottom of the page the
-   footer starts at the top of the window and its columns always sit below the header. */
+/* At least one screen tall and padded below the fixed header, so at the bottom of the page the
+   footer fills the window and its columns clear the header. */
 .footer {
   display: flex;
   flex-direction: column;
@@ -97,9 +97,9 @@
 }
 
 @media (min-width: 861px) {
-  /* Half a letter (letters average about 0.67em) in from the right edge, but never past the left
-     edge: the name is about 4.65em wide (display font, weight 500, -0.02em tracking), so the
-     shift is capped by what is left of the row. Re-measure if the font or tracking change. */
+  /* Half a letter (0.33em) in from the right edge, capped by the row's spare width so the name
+     (about 4.65em wide at weight 500, -0.02em tracking) never passes the left edge. Re-measure if
+     the font or tracking change. */
   .name {
     margin-right: max(0px, min(0.33em, 100% - 4.65em));
   }

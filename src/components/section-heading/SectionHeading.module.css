@@ -23,11 +23,10 @@
 .title {
   /* Never squeezed by a cube spot beside it; the spot gives way instead. */
   flex: none;
-  /* The reveal mask clips at the box edge, and the tight tracking pulls that edge into the last
-     letter; this gives the letter its width back. */
+  /* Tight tracking pulls the last letter past the reveal mask's edge; this gives it room. */
   padding-right: 0.02em;
-  /* The second value keeps the longest title, "Certificates" (6.9em), and its count (12vw) on
-     screen when browser text is enlarged; at normal text size the first one applies. */
+  /* The second value applies only with enlarged browser text: it keeps the longest title,
+     "Certificates" (6.9em), and its count (12vw) on screen. */
   font-size: min(clamp(2rem, 10vw, 8rem), calc((100vw - 2 * var(--gutter) - 16px - 12vw) / 6.9));
   letter-spacing: -0.02em;
   text-transform: uppercase;

@@ -50,7 +50,7 @@
   --section-landing: calc(12px - var(--section-space));
   /* Display name stacked on two lines: indents TÄHE so its H stands under the N of MAIRON.
      Measured in the display font at weight 500 and -0.02em letter spacing; em-based, so it
-     holds at every size. Change it with those settings. */
+     holds at every size. Re-measure if those settings change. */
   --name-indent: 2.094em;
   /* Largest size at which the stacked name (about 4.65em wide) fits between the gutters, so
      larger browser text or a very narrow screen cannot cut it off. */
